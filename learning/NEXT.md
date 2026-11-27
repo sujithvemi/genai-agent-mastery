@@ -8,14 +8,26 @@
 5. Optional (5–10 min): new chat in the Governance project → paste `prompts/REP_SESSION.md` → it checks your answers, grades you and does the bookkeeping (including `maps/fieldguide_map.md`).
 Gap since last time? Do 2 overdue cards from `cards/REVIEW.md` first. No catch-up.
 
-## This weekend (Sat 7 – Sun 8 Nov) — ~2.5 hours total, split however you like
+## ▶ Ship lane (L-30) — takes the weekend slot until its exit criteria are met
+Plan: `ship/PLAN.md` · build: GAM `agents/learning_agent/` · evidence: `agents/learning_agent/docs/OPS_LOG.md` · **SH1: you write the core logic; Claude scaffolds and reviews only.** Every PR ends "I can explain every line of this."
+
+| Phase | Status | First action | Supporting rep · 📖 |
+|---|---|---|---|
+| **S0** Discovery & design (wk 1) | ▶ now | Write `agents/learning_agent/docs/AGENT_CARD.md`: users, 3 jobs, success criteria with numbers, the one write (`record_attempt`), data classes; then 4 ADRs (interface, retrieval store, state, repo access) with ≥ 2 alternatives each; set a GCP budget + alert | Ch52 §52.2 · Ch34 §34.3 · R05 §1 |
+| S1 Walking skeleton (wk 2–4) | next | `hello_agent` → `learning_agent` with one read tool (`next_rep`), container, Terraform → Cloud Run, GitHub Actions + WIF | BT01 · R24 · R05 / BT05 |
+| S2 Core logic (wk 5–9) | — | Retrieval per § with citations; `due_cards`, `grade_answer`, `record_attempt` behind your approval | R12 · R21 |
+| S3 Measure (wk 10–12) | — | ~40-item golden set, eval gate in CI, tracing, cost + latency per run | R22 · R42 · R38 |
+| S4 Operate (wk 13–20) | — | Daily use, weekly 20-min ops review, one gated upgrade, runbook | R18 · R40 · R43 |
+| ML1–ML3 (wk 13–20) | — | Forecasting on BigQuery public data → pipeline + registry → drift + retrain | R19 · R43 |
+
+## This weekend (Sat 28 – Sun 29 Nov) — ~2.5 hours total, split however you like
 - [ ] **Sat · R01** Trace a refund end to end (40 m) · 📖 Ch16 §16.3–16.8, Ch22 §22.1–22.3
 - [ ] **Sat · R02** Defend Ledger P0 (25 m) · 📖 Ch7 §7.1–7.4, Ch22 §22.1–22.3
-- [ ] **Sun · R05** Systems: request path + run API → write §1–2 of your design doc (40 m) · 📖 Ch25 §25.1–25.6
-- [ ] **Sun · R25** Microsoft's Agent Governance Toolkit through your build (40 m) · 📖 Ch47 §47.2–47.6
+- [ ] **Sun · S0** Ship lane: agent card + 4 ADRs + GCP budget alert (~1.5–2 h) · 📖 Ch52 §52.2, Ch34 §34.3 — first action: write `agents/learning_agent/docs/AGENT_CARD.md`
 Stop wherever the time runs out — one rep is a win. Leftovers simply stay at the top. The 📖 reading (10–20 min each) can happen on the phone before the weekend; the times above are for the rep only.
 
 
+**Ship lane (L-30):** the current Ship step takes the weekend slot; the cycle below pauses except the supporting reps the Ship phase names. Spare time → top Ready rep.
 **Rule:** do the top **Ready** rep. Swap allowed only for a rep tagged with what you're building this week (R2).
 **Cycle:** 3 OWN : 2 SYSTEMS : 1 MODEL, PROVE once a month (alternating system-design drill / Capstone B). From R10 on, every third OWN rep is a Frameworks rep or a Capstone A stage. **After any gap:** 2 most-overdue cards, then the top rep.
 **Reading (L-23):** the *Architect's Field Guide* (`fieldguide/index.html`, PDF `fieldguide/field-guide.pdf`) is the consume step for every rep; the 📖 column says which sections. Reading alone never counts (R1). Progress per chapter: `maps/fieldguide_map.md`.
@@ -56,7 +68,7 @@ Stop wherever the time runs out — one rep is a win. Leftovers simply stay at t
 | R24 | OWN · Rebuild | M1: WIF-driven Terraform plan-on-PR / apply-on-merge — becomes Capstone A stage A5 | GAM `infra/` | Ch30 §30.3–30.5 · Ch52 §52.7 |
 | R26 | OWN · Frameworks | GF-2: OWASP Top 10 for Agentic Applications mapped to your catalog + red-team corpus → `frameworks/OWASP_agentic.md` | ARB `tests/redteam/` | Ch48 §48.2 · Ch32 §32.2 · Ch20 §20.1–20.3 |
 | R27 | OWN · Frameworks | GF-5: OPA/Rego vs Cedar vs AGT — same control in all three; which fails open where | ARB `platform/policy/` | Ch17 §17.2–17.4 · Ch47 §47.4 |
-| R28 | CAPSTONE A | A0–A1: pick your new agent, write its agent card, build it ungoverned in GAM → `capstones/A_govern_a_new_agent.md` | GAM | Ch52 §52.1–52.3 · Ch34 §34.3–34.4 |
+| R28 | CAPSTONE A | **Merged into the Ship lane (L-30): A0 = S0, A1 = S1–S2; A2–A6 after S3.** A0–A1: pick your new agent, write its agent card, build it ungoverned in GAM → `capstones/A_govern_a_new_agent.md` | GAM | Ch52 §52.1–52.3 · Ch34 §34.3–34.4 |
 | R29 | PROVE · CAPSTONE B | B1–B2 (December PROVE slot): tiering model + control-catalog cut for the two-platform enterprise scenario → `capstones/B_client_framework.md` | | Ch53 §53.2–53.3 · Ch13 §13.2–13.3 · Ch12 §12.4 |
 | R30 | OWN · Defend | Ledger E4 — live bindings EXERCISED only by recorded runs, verifiers can't sign (Ed25519/KMS), approval page as trust boundary (self-test Q1–6) | ARB `docs/LEARNING_LEDGER.md` §E4 | Ch41 §41.9 · Ch22 §22.5–22.7 · Ch19 §19.6 |
 | R31 | OWN · Defend | Ledger E5 + E5-S5 + E5.1 — monotone classifiers, typed answers, fairness HELD, retry only effect-free attempts (Q1–10) | ARB `docs/LEARNING_LEDGER.md` §E5 | Ch20 §20.6 · Ch2 §2.6 · Ch23 §23.7 · Ch29 §29.3 |
@@ -89,6 +101,11 @@ Stop wherever the time runs out — one rep is a win. Leftovers simply stay at t
 | R58 | MODEL | Scale-out for serving: tensor / pipeline / context / expert parallelism, prefill–decode disaggregation, multi-LoRA serving — the questions an architect asks a serving team (Fanout modules 18, 19, 21, 26) | 🟥 | Ch9 §9.9 · Ch10 §10.1 |
 | R59 | SYSTEMS | Distributed coordination: consensus (Raft), leader election, locks, leases and fencing tokens; where ARB's evidence chain and PM's checkpointer assume a single writer, and what breaks with two (Fanout System Design module 06 · DDIA 2e) | ARB `evidence/chain.py`; PM `platform/runtime` | Ch28 §28.4 · Ch22 §22.3 · Ch26 §26.6 |
 | R60 | SYSTEMS | Storage engines and the evidence store: B-tree vs LSM, write-ahead log, compaction; append-only evidence at fleet scale — object storage with retention plus an index (Fanout System Design module 07 · DDIA 2e) | ARB `evidence/`, GCS anchor | Ch28 §28.8 · Ch22 §22.4 |
+| R61 | OWN · Trace | Crash-safe effects in PM's real executors: one PEP (every executor effect through `ToolChokepoint`, which verifies the signed batch grant) → signed write-ahead intent → effect → completion; Jira idempotency markers queried before every create; reconcile on restart; signed series index across ≤ 25-action chunks. Kill the series index and say why nothing is created twice: `uv run pytest tests/r1/test_r1_s5fix1_write_ahead.py tests/r1/test_r1_s5fix1_series_index.py tests/r1/test_r1_s5fix2_dedupe.py -q` (D-PM-R1-106, -122..124, -139) | PM `platform/executors/{intent,dispatch,base}.py`, `platform/jira/{executor,mcp_write}.py`, `actions/chunks.py`; ADR-0008 | Ch26 §26.3–26.6 · Ch6 §6.5–6.6 |
+| R62 | OWN · Trace | PM's first read-only radars (S6): drift over six rule shapes, hygiene, cited status, risk — every line cites a resolving id, sprints render by id, planted steers never reach the structured lane, and only `missing_link` may propose an effect (exactly one target). Run `make eval-s6` (no make: `uv run python -m pm_agent.evals --s6`) and read one golden against `evals/golden/s6_rubric.md` (D-PM-R1-111, -152, -157, -174) | PM `workflows/radar/{drift,status,risk,propose}.py`, `evals/s6.py` | Ch20 §20.5, §20.7 · Ch23 §23.2–23.4 |
+| R63 | OWN · Defend | Why dedupe has to fail safe: comment canonical form (our Markdown vs Jira's ADF read-back), near-match → HOLD, a HOLD stops the batch, and no live comment until fix2 is CLOSED plus a signed step-0 probe — enforced in code; fix2 did not pass (CONDITIONAL PASS counts as not-PASS, D-PM-R1-182): say why the -181 fallback beats a fix3 — a comment is skipped only on an exact signed-log entry, any loose read-back match HOLDs, the read-back hash skips nothing (D-PM-R1-183) — and what it costs after lost local state (D-PM-R1-143, -149, -166..172, -180..183) | PM `platform/jira/comment_canon.py`, `comment_gate.py`; DECISIONS D-PM-R1-149..181 | Ch36 §36.4, §36.10 · Ch19 §19.9 · Ch26 §26.3 |
+| R64 | OWN · Trace | Approve what is sent + step 0 (R1-S5-prep): a comment body is profiled at proposal time, the approver sees that body, the grant binds its SHA-256, the executor sends exactly those bytes or refuses; then `pm-agent step0` (bot id check → probe via the grant path → read back → signed preflight record bound to bot account + 30-day expiry, dev key refused). Run `uv run pytest tests/r1/test_r1_s5prep_send.py tests/r1/test_r1_s5prep_step0.py -q` and say why approval integrity outranks dedupe (D-PM-R1-184, -192, -195, -197) | PM `actions/step0.py`, `actions/approval.py`, `platform/jira/mcp_write.py`, `comment_gate.py` | Ch19 §19.4–19.5 · Ch36 §36.4 |
+| R65 | OWN · Defend | The gr1.1 overclaim audit fold (ARB, PROPOSED, not ruled): pick 5 of the 14 objections, say each claim before and after and the evidence that decides it (e.g. "OPA" → Rego on an embedded runtime, D17; detection by chain + anchors, not signatures; real-time oversight is a recorded flag), then rule accept / drop as the owner; say why "tagged `gr1.1`; not delivered to GTM until D79". Read with `git -C "C:\Users\sujith\Documents\Claude Local\Projects\Governance Local\aicoe-reference-build" diff main..t1/gr1.1-audit-fold -- docs/showcase` | ARB `DECISIONS.md` (PROPOSED 2026-11-20 entry), `docs/showcase/CLAIMS_CARD.md`, branch `t1/gr1.1-audit-fold` | Ch54 §54.2, §54.5, §54.9 · Ch19 §19.9 |
 
 ## Build-tool labs (OWN · Rebuild — every third OWN rep can be one)
 Hands-on with each tool Claude Code used in your builds: build a minimal version yourself, then diff against the build. Full list BT01–BT16 in `maps/technology_track.md` Part A.

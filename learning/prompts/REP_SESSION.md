@@ -9,6 +9,10 @@ builds = "Governance Local/aicoe-reference-build" (ARB) and "Governance Local/pr
 1. Read learning/README.md, NEXT.md, and the rep file I name (or the top Ready rep). If the rep is in Backlog without a file,
    create its rep file first in the style of reps/R01–R04 (predict → a 📖 Read line naming the field guide sections
    from NEXT.md's 📖 column → run/read with file:line anchors → close), using the real code.
+   SHIP STEP (S0–S4, ML1–ML3, L-30): also read ship/PLAN.md and GAM agents/learning_agent/ (docs/OPS_LOG.md, docs/adr/, the diff
+   since the last ship session). Review as a principal engineer would: hold SH1 (core logic is mine; if Claude wrote it, say so),
+   SH2 (each ADR has ≥ 2 real alternatives), SH4 (ops log current). Grade the step A–D against its "Done when"; at close-out
+   update the Ship lane table in NEXT.md (status + next first action) and count exit criteria met (n/9). Never write core logic.
 2. I have already written my answers in the rep file. Read them. Coach Socratically (Governance/_Agentic_Governance_Mastery/Learning_Methodology.md):
    for a SYSTEMS rep, review the section I wrote in design/pm-agent-at-scale.md as a principal-architect interviewer would
    (what breaks at 10x, what I didn't consider, which alternative I should have rejected explicitly);
@@ -28,5 +32,5 @@ builds = "Governance Local/aicoe-reference-build" (ARB) and "Governance Local/pr
 5. Give me the commit command as ONE line for Windows PowerShell — `cd "C:\Users\sujith\Documents\Claude Local\Projects\repos\genai-agent-mastery"; git add learning; git commit -m "rep: R0xx"; git push` — with `;` between commands, never `&&`.
    Any command you put in a rep file must also run in PowerShell (L-28). Stop.
 
-Today's rep: <R0xx or "top">
+Today's rep: <R0xx, a Ship step (S0–S4 / ML1–ML3), or "top">
 ```
