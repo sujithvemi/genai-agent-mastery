@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>56 · Spec-driven development with coding agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,400&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Architect's Field Guide</a>
+  <a href="index.html#contents">Contents</a>
+  <span class="sp"></span>
+  <span class="muted part-label">Part XI · Building with coding agents</span>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="In this chapter">
+  <div class="t">Chapter 56</div>
+  <ol>
+    <li><a href="#why">Why this chapter, and an honest answer</a></li>
+    <li><a href="#levels">Three levels and an old lineage</a></li>
+    <li><a href="#anatomy">Anatomy of a spec an agent can build from</a></li>
+    <li><a href="#loop">The loop and its gates</a></li>
+    <li><a href="#yourbuilds">Your builds as a case study</a></li>
+    <li><a href="#steering">Steering files, skills and hooks</a></li>
+    <li><a href="#executable">The executable half: checks that run</a></li>
+    <li><a href="#alive">Keeping specs alive: drift, deltas and traceability</a></li>
+    <li><a href="#tools">The tools, compared</a></li>
+    <li><a href="#sizing">Sizing the spec, and the economics of review</a></li>
+    <li><a href="#scale">Scaling out: parallel agents, threads and context</a></li>
+    <li><a href="#govern">Governing code an agent wrote</a></li>
+    <li><a href="#fail">Failure modes</a></li>
+    <li><a href="#client">In the room</a></li>
+    <li><a href="#prove">Prove it</a></li>
+    <li><a href="#deeper">Further reading</a></li>
+  </ol>
+</nav>
+
+<main>
+<div class="chead">
+  <div class="num">PART XI · CHAPTER 56</div>
+  <h1>Spec-driven development with coding agents</h1>
+  <p class="lede">A coding agent builds what you specify, gaps included. Spec-driven development is the discipline of writing down intent, behaviour, contracts and acceptance checks before an agent writes code, and of keeping that specification true as the code changes. The idea is older than the name, the tools are about a year old and still moving, and the skill that lasts is not any tool: it is writing the smallest specification that removes ambiguity, with checks that run.</p>
+  <div class="meta">
+    <div><b>Lane</b><span>SPEC</span></div>
+    <div><b>Reps</b><span>R68–R76 · LL3 · LL-D2</span></div>
+    <div><b>Build links</b><span>pm-agent THREAD_MODEL.md · CLAUDE.md · docs/operating/R1_kit.md · skills/ · ARB AGENTS.md</span></div>
+    <div><b>Read</b><span>~50 min</span></div>
+    <div><b>Facts as of</b><span>2026-12-04</span></div>
+  </div>
+</div>
+
+<div class="panel p-predict">
+  <span class="k">Predict first</span>
+  <ol>
+    <li>A coding agent wrote a feature and its tests, and every test passes. What have you learned about whether the feature does what you meant?</li>
+    <li>For a 300-line change, which is cheaper to review well: a 2,000-word specification or the 300 lines?</li>
+    <li>The agent built the spec faithfully, and the spec was wrong. Where do you make the fix first, and why there?</li>
+  </ol>
+</div>
+
+<h2 id="why"><span class="n">56.1</span>Why this chapter, and an honest answer</h2>
+<p><span class="tag gen">Generic</span> Coding agents moved the bottleneck of software work from typing to intent. Given a vague request, an agent produces plausible code that does something close to what was asked, and the gap is found late, by a reviewer reading code or a user hitting a case nobody stated. Spec-driven development (SDD) puts a reviewed, written artefact between the intention and the code: what the change is for, what it must and must not do, which interfaces it may not break, and how anyone will know it is done. The agent plans and builds against that artefact; the checks in it decide whether the work is accepted.</p>
+<p><span class="tag own">Your builds</span> Both builds were made this way. pm-agent runs a three-thread loop in which an architect thread writes a phase kit, a fresh Claude Code thread builds against it, and a separate thread validates against a checklist written before the build (<a class="sref" href="#yourbuilds">56.5</a>). ARB's coding agents work under a short rule file, <code>AGENTS.md</code>. But in both, the kits and rules were drafted by Claude in the architect role and approved by you. Approving a specification and writing one are different skills, as reading code and writing it are. The Ship lane adds hand-written core logic and deliberately forbids AI-written core code (rule SH1). Neither, on its own, makes you good at directing coding agents from specifications you wrote. This chapter, and the SPEC lane in <code>learning/maps/spec_driven_track.md</code>, cover that half.</p>
+<p>The chapter builds on <a class="xref" data-ch="agent-development-lifecycle" data-sec="#design" href="agent-development-lifecycle.html#design">Chapter 34</a>, which treats the <em>agent specification</em> as a design artefact and the T1/T2/T6 split as separation of duties. Here the subject is the specification a <em>coding</em> agent builds from, for any software, including the agents themselves.</p>
+
+<h2 id="levels"><span class="n">56.2</span>Three levels and an old lineage</h2>
+<p><span class="tag gen">Generic</span> Birgitta Böckeler's survey for Thoughtworks (October 2025) gives the clearest taxonomy. The levels differ in what happens to the spec after the first build:</p>
+<div class="tw"><table>
+<thead><tr><th>Level</th><th>The spec's life</th><th>What people edit afterwards</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td><strong>Spec-first</strong></td><td>Written before the task, used to plan and build, then archived or left behind</td><td>The code</td><td>Spec Kit, Kiro specs, BMAD stories, any agent's plan mode</td></tr>
+<tr><td><strong>Spec-anchored</strong></td><td>Kept and evolved with the feature; a change is made to the spec first, then to the code</td><td>The spec, then the code</td><td>OpenSpec's change deltas; pm-agent's contracts frozen at a stage and changed only by ruling</td></tr>
+<tr><td><strong>Spec-as-source</strong></td><td>The only artefact people edit; code is generated from it and marked do-not-edit</td><td>The spec only</td><td>Tessl's stated aim (its generator was in closed beta when last checked) <span class="tag ver">Verify</span></td></tr>
+</tbody></table></div>
+<p>Most tools are spec-first today, and most of the value people report comes from that level. Spec-anchored is where long-lived systems need to be, because a spec nobody updates becomes documentation debt with authority it no longer deserves. Spec-as-source is the most ambitious and the least proven.</p>
+<p>None of this is new, which is useful: the earlier movements already found the failure modes.</p>
+<ul>
+  <li><strong>Design by contract</strong> (Bertrand Meyer, Eiffel, late 1980s): preconditions, postconditions and invariants stated with the code and checked at run time. The ancestor of "contracts frozen at S0".</li>
+  <li><strong>Test-driven development</strong> (Kent Beck, 2002): the test is the specification, written first and run constantly.</li>
+  <li><strong>Agile specification-driven development</strong> (Ostroff, Makalsky and Paige, 2004) combined the two and coined a version of the term two decades early.</li>
+  <li><strong>Behaviour-driven development</strong> (Dan North, 2006) and <strong>specification by example</strong> (Gojko Adzic, 2011): Given/When/Then scenarios that business people can read and tools can run.</li>
+  <li><strong>Model-driven development</strong> (OMG's MDA, 2001): generate code from models. It promised spec-as-source and stalled on rigid modelling languages and on round-tripping changes made in generated code. Language models remove the rigid language and add non-determinism, which is the same bet with a different risk.</li>
+</ul>
+<p>Sceptics call much of today's SDD behaviour-driven development with new branding, and the evidence base is thin: practitioner reports and vendor comparisons, few controlled studies. Piskala's 2026 survey (arXiv 2602.00180) reaches a moderate position: spec-anchored is the practical sweet spot, enforcement should come from executable checks (BDD scenarios, contract tests, CI), and teams should use "the minimum level of specification rigor that removes ambiguity". This chapter follows that rule.</p>
+
+<h2 id="anatomy"><span class="n">56.3</span>Anatomy of a spec an agent can build from</h2>
+<p><span class="tag gen">Generic</span> A good spec for a coding agent answers the questions the agent would otherwise answer by guessing. Nine elements cover most changes; small changes need only some of them (<a class="sref" href="#sizing">56.10</a>).</p>
+<div class="tw"><table>
+<thead><tr><th>Element</th><th>What it says</th><th>Why the agent needs it</th></tr></thead>
+<tbody>
+<tr><td>Intent</td><td>The problem, for whom, and how success is judged</td><td>Lets it choose between two valid readings</td></tr>
+<tr><td>Non-goals</td><td>What is out of scope, said out loud</td><td>Agents over-deliver; non-goals stop scope creep and surprise refactors</td></tr>
+<tr><td>Requirements</td><td>Behaviour, one testable statement each, with an id</td><td>Each becomes a task and a check; ids make traceability possible</td></tr>
+<tr><td>Scenarios</td><td>Given/When/Then examples, including the unhappy paths</td><td>Concrete cases beat abstract rules, for models and people alike</td></tr>
+<tr><td>Contracts</td><td>Interfaces, schemas, error model, and which of them are frozen</td><td>The boundaries other code depends on; changes need a ruling, not a guess</td></tr>
+<tr><td>Constraints</td><td>Allowed dependencies, architecture rules, data rules, performance limits</td><td>The things that are true for this repo but invisible in the request</td></tr>
+<tr><td>Verification</td><td>Which checks prove done, and who wrote them</td><td>Turns "looks right" into pass or fail</td></tr>
+<tr><td>Decision rights</td><td>What the builder may decide alone; what it must ask about</td><td>Without this, ambiguity is resolved silently, which is the worst outcome</td></tr>
+<tr><td>Budget and stop rule</td><td>Time or token budget; when to stop and report</td><td>Prevents an agent from looping on an impossible task</td></tr>
+</tbody></table></div>
+<p><strong>EARS</strong>, the Easy Approach to Requirements Syntax (Mavin and colleagues at Rolls-Royce, 2009), is the most useful single habit for the requirements line. It forces each requirement into one of five patterns, which makes missing cases visible:</p>
+<div class="tw"><table>
+<thead><tr><th>Pattern</th><th>Template</th><th>Catches</th></tr></thead>
+<tbody>
+<tr><td>Ubiquitous</td><td>The <i>system</i> shall <i>response</i>.</td><td>Always-true behaviour</td></tr>
+<tr><td>Event-driven</td><td>When <i>trigger</i>, the <i>system</i> shall <i>response</i>.</td><td>Reactions</td></tr>
+<tr><td>State-driven</td><td>While <i>state</i>, the <i>system</i> shall <i>response</i>.</td><td>Modes, locks, degraded states</td></tr>
+<tr><td>Unwanted behaviour</td><td>If <i>condition</i>, then the <i>system</i> shall <i>response</i>.</td><td>Errors and abuse: the cases agents skip</td></tr>
+<tr><td>Optional feature</td><td>Where <i>feature is included</i>, the <i>system</i> shall <i>response</i>.</td><td>Flags and variants</td></tr>
+</tbody></table></div>
+<p>Kiro writes its requirements in EARS; the unwanted-behaviour pattern is the one that pays for the habit, because failure handling is what a coding agent leaves out when nobody asks. A worked example, for a small Ship-lane periphery tool (synthetic, and not core logic, so an agent may build it under SH1):</p>
+<pre><code>Spec  rep-log add          Ship lane periphery · synthetic data
+Intent     Record a finished rep so the weekly sync can count it.
+Non-goals  No editing or deleting past records. No network.
+           No scoring: that is core logic, written by hand.
+Contract   rep-log add --id R68 --lane SPEC --minutes 60
+                       --defended yes|no [--dry-run]
+           appends one JSON line to data/reps.jsonl:
+           {id, lane, minutes, defended, ts}                  FROZEN
+Requirements
+  RL-1  The CLI shall append exactly one line per successful add.
+  RL-2  When --id does not match R&lt;number&gt;, the CLI shall exit 2
+        and write nothing.
+  RL-3  While data/reps.jsonl is locked by another process, the CLI
+        shall wait up to 2 s, then exit 3.
+  RL-4  If the log's last line is not valid JSON, then the CLI shall
+        exit 4, name the line, and write nothing.
+  RL-5  Where --dry-run is given, the CLI shall print the line it
+        would write and write nothing.
+Scenarios
+  S1  Given an empty log, when I add R68,
+      then the log has one line whose id is "R68".
+  S2  Given a log whose last line is truncated, when I add R69,
+      then the exit code is 4 and the log is unchanged.
+Verification  S1 and S2 as pytest; one property: for any sequence of
+              valid adds, line count == number of adds; one falsifier:
+              break RL-4's check and the suite must go red.
+              All written before the code.
+Decide alone  module layout, argument parser, messages.
+Ask first     anything that touches the contract.
+Budget        one session; stop and report after two failed attempts
+              at the same check.</code></pre>
+<p>That is about 250 words. It would take an agent minutes to build and a reviewer a few minutes to check, because the review is mostly reading whether S1, S2, the property and the falsifier ran.</p>
+
+<h2 id="loop"><span class="n">56.4</span>The loop and its gates</h2>
+<figure>
+<div class="fx">
+<svg viewBox="0 0 890 330" role="img" aria-label="The spec-driven loop. A steering band across the top (constitution, AGENTS.md or CLAUDE.md, skills, hooks) is loaded into every step. Seven steps run left to right: specify, clarify, plan, tasks, implement, verify, merge. Accent arrows mark three human review gates: from clarify to plan (spec approved), from tasks to implement (plan approved), and from verify to merge (accepted). A short loop from verify back to implement is a fix round. A green line from specify to verify shows that acceptance checks and evals are written with the spec, before code. A long accent loop from verify back to specify says that when verify shows the spec was wrong, the spec is changed first, as a delta, and the work rebuilt. Below, the same loop in your builds: the T1 phase kit covers specify to tasks, T2 build in Claude Code implements, T3 validation checks against its own checklist, and a T1 ruling with your ratification merges.">
+  <defs>
+    <marker id="a56" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+    <marker id="a56a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-acc"/></marker>
+    <marker id="a56o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-ok"/></marker>
+  </defs>
+  <rect class="box-strong" x="14" y="6" width="862" height="24" rx="5"/>
+  <text class="tx-s" x="445" y="22" text-anchor="middle">Steering, loaded into every step: constitution · AGENTS.md / CLAUDE.md · skills · hooks · rules</text>
+
+  <rect class="box" x="14" y="60" width="106" height="56" rx="6"/><text class="tx-b" x="67" y="84" text-anchor="middle">Specify</text><text class="tx-s" x="67" y="102" text-anchor="middle">intent · EARS</text>
+  <rect class="box" x="140" y="60" width="106" height="56" rx="6"/><text class="tx-b" x="193" y="84" text-anchor="middle">Clarify</text><text class="tx-s" x="193" y="102" text-anchor="middle">open questions</text>
+  <rect class="box" x="266" y="60" width="106" height="56" rx="6"/><text class="tx-b" x="319" y="84" text-anchor="middle">Plan</text><text class="tx-s" x="319" y="102" text-anchor="middle">contracts</text>
+  <rect class="box" x="392" y="60" width="106" height="56" rx="6"/><text class="tx-b" x="445" y="84" text-anchor="middle">Tasks</text><text class="tx-s" x="445" y="102" text-anchor="middle">small · ordered</text>
+  <rect class="box-acc" x="518" y="60" width="106" height="56" rx="6"/><text class="tx-acc" x="571" y="84" text-anchor="middle">Implement</text><text class="tx-s" x="571" y="102" text-anchor="middle">coding agent</text>
+  <rect class="box-acc" x="644" y="60" width="106" height="56" rx="6"/><text class="tx-acc" x="697" y="84" text-anchor="middle">Verify</text><text class="tx-s" x="697" y="102" text-anchor="middle">checks · evals</text>
+  <rect class="box-ok" x="770" y="60" width="106" height="56" rx="6"/><text class="tx-ok" x="823" y="84" text-anchor="middle">Merge</text><text class="tx-s" x="823" y="102" text-anchor="middle">human signs</text>
+
+  <line class="ln" x1="120" y1="88" x2="136" y2="88" marker-end="url(#a56)"/>
+  <line class="ln-acc" x1="246" y1="88" x2="262" y2="88" marker-end="url(#a56a)"/>
+  <line class="ln" x1="372" y1="88" x2="388" y2="88" marker-end="url(#a56)"/>
+  <line class="ln-acc" x1="498" y1="88" x2="514" y2="88" marker-end="url(#a56a)"/>
+  <line class="ln" x1="624" y1="88" x2="640" y2="88" marker-end="url(#a56)"/>
+  <line class="ln-acc" x1="750" y1="88" x2="766" y2="88" marker-end="url(#a56a)"/>
+
+  <polyline class="ln" points="697,60 697,47 571,47 571,56" marker-end="url(#a56)"/>
+  <text class="tx-s" x="634" y="42" text-anchor="middle">fix round</text>
+
+  <polyline class="ln-ok" points="80,116 80,140 680,140 680,120" marker-end="url(#a56o)"/>
+  <text class="tx-ok" x="380" y="134" text-anchor="middle">acceptance checks and evals: written with the spec, before code</text>
+  <polyline class="ln-acc" points="720,116 720,178 40,178 40,120" marker-end="url(#a56a)"/>
+  <text class="tx-acc" x="380" y="172" text-anchor="middle">spec wrong? change the spec first (a delta), then rebuild</text>
+
+  <line class="ln-mute" x1="14" y1="200" x2="876" y2="200"/>
+  <text class="tx-s" x="14" y="222" font-weight="700">In your builds (pm-agent)</text>
+  <rect class="box" x="14" y="232" width="484" height="48" rx="6"/><text class="tx-b" x="256" y="252" text-anchor="middle">T1 phase kit</text><text class="tx-s" x="256" y="270" text-anchor="middle">objective · scope · contracts frozen at S0 · stage chain · T2 and T3 prompts</text>
+  <rect class="box-acc" x="518" y="232" width="106" height="48" rx="6"/><text class="tx-acc" x="571" y="252" text-anchor="middle">T2 build</text><text class="tx-s" x="571" y="270" text-anchor="middle">Claude Code</text>
+  <rect class="box-acc" x="644" y="232" width="106" height="48" rx="6"/><text class="tx-acc" x="697" y="252" text-anchor="middle">T3 validate</text><text class="tx-s" x="697" y="270" text-anchor="middle">fresh thread</text>
+  <rect class="box-ok" x="770" y="232" width="106" height="48" rx="6"/><text class="tx-ok" x="823" y="252" text-anchor="middle">T1 ruling</text><text class="tx-s" x="823" y="270" text-anchor="middle">you ratify</text>
+  <text class="tx-s" x="14" y="306">Accent arrows are human review gates. What the SPEC lane changes: you draft the left-hand box yourself, then compare.</text>
+</svg>
+</div>
+<figcaption><b>Fig 56.1</b>The spec-driven loop. Two features separate it from "prompt and hope": the acceptance checks are written with the spec, before any code, and a wrong spec is fixed in the spec before it is fixed in the code. The bottom row is the same loop as pm-agent runs it.</figcaption>
+</figure>
+<p><span class="tag gen">Generic</span> Every tool in <a class="sref" href="#tools">56.9</a> is a variation on these steps:</p>
+<ul>
+  <li><strong>Specify.</strong> Intent, non-goals, requirements, scenarios, contracts (<a class="sref" href="#anatomy">56.3</a>). A person owns it, even if an agent drafts it.</li>
+  <li><strong>Clarify.</strong> Ask the agent to list every ambiguity and assumption before it plans, and answer them in the spec. This is the cheapest step in the loop and the most skipped. Spec Kit has a command for it; plan modes do it if asked.</li>
+  <li><strong>Plan.</strong> The agent proposes design: modules, data structures, libraries, the order of work. Review it against the constraints, not for taste. A plan that changes a frozen contract is rejected here, not at merge.</li>
+  <li><strong>Tasks.</strong> Small, ordered, each tied to requirement ids and each independently checkable. A task an agent cannot verify on its own is too big.</li>
+  <li><strong>Implement.</strong> One task at a time, a commit per task, in a fresh context where possible (<a class="sref" href="#scale">56.11</a>).</li>
+  <li><strong>Verify.</strong> Run the checks written in Specify, then review what checks cannot see. A failing check sends the task back (a fix round); a check that reveals the spec was wrong sends the work back to Specify.</li>
+  <li><strong>Merge.</strong> A person accepts. Accountability does not move to whoever typed the code (<a class="xref" data-ch="agent-development-lifecycle" data-sec="#withagents" href="agent-development-lifecycle.html#withagents">Chapter 34</a>).</li>
+</ul>
+<p>The gates are where judgement is spent. Spending it on the spec and the plan is cheaper than spending it on the diff, if the spec is short enough to read properly. That "if" is the whole of <a class="sref" href="#sizing">56.10</a>.</p>
+
+<h2 id="yourbuilds"><span class="n">56.5</span>Your builds as a case study</h2>
+<p><span class="tag own">Your builds</span> Read on 2026-12-04. pm-agent's <code>THREAD_MODEL.md</code> (about 850 words) defines three threads: <strong>T1 Architect</strong>, a standing thread that emits each phase's prompt chain and validation checklist and ratifies governance semantics; <strong>T2 Build</strong>, a fresh Claude Code thread per phase, in the repository; and <strong>T3 Validate</strong>, a fresh thread per phase, independent of T2, that red-teams and grades against T1's checklist. Handoffs are committed files. The repository's <code>CLAUDE.md</code> makes three rules binding on every thread: boot from files, not chat history; "governance semantics are ratified by T1, never invented by T2. If a spec is ambiguous, STOP and ask"; and a phase advances only after T3 validates it "against a checklist T1 wrote before the build".</p>
+<p>The R1 kit (<code>docs/operating/R1_kit.md</code>) is the spec. It runs to about 16,800 words and has the anatomy of <a class="sref" href="#anatomy">56.3</a> at phase scale: starting point; objective, scope and gate; architecture; <strong>contracts frozen at R1-S0</strong>, which change only by a T1 ruling; the stage chain; the governance mapping; data rules; the git plan; risks and controls; and the T2 and T3 prompts for every stage. Its history shows the loop working: named fix rounds at S2, S3, S4 and S5-prep, several of them repeated (fix2, fix3), decision ids that run to D-PM-R1-227, and T3 validation at two depths. The latest commit, on 2026-11-24 (<code>b81b23b</code>), records a T3 PASS for R1-S5 readiness.</p>
+<p>What this says about spec-driven development:</p>
+<ul>
+  <li><strong>The independent check earns its cost.</strong> The fix rounds are T3 and the gate catching what T2 built to the letter of an incomplete spec. They are the system working.</li>
+  <li><strong>Frozen contracts are spec-anchoring where it matters most.</strong> Interfaces are held stable and changed only by ruling; everything else is spec-first per phase. That is a sound split for a one-person project with several agents.</li>
+  <li><strong>The spec is heavy.</strong> 16,800 words is far past what one reviewer can read with care in one sitting. Much of it is task-level prompting for T2 and T3, which is the "tasks" layer written as prose. Böckeler's main worry about SDD tools, "I'd rather review code than all these markdown files", applies to this kit too. <span class="tag asm">Assumption</span> A kit of a few thousand words plus executable checks would likely have carried most of the value; the R74 rep tests that claim against the fix-round causes.</li>
+  <li><strong>Steering files grow from failures.</strong> pm-agent's <code>CLAUDE.md</code> opens with an Artifact Persistence Protocol because "the #1 failure this repo has hit" was work produced but never landed at its canonical path. A steering rule written after a real failure is worth ten written in advance.</li>
+  <li><strong>The author was Claude.</strong> You ruled on the kits; T1 drafted them. The skill gap is drafting: deciding what to freeze, what to leave to the builder, which checks prove done, and what to cut.</li>
+</ul>
+<p>ARB shows the other common shape: its <code>CLAUDE.md</code> is one line that defers to <code>AGENTS.md</code>, about 670 words with seven rules that any coding agent must follow (synthetic data only; never weaken a control, a test or fail-closed behaviour; every new proof needs a falsifier that goes red; the claims card is the only quotable source; run the gates; governed data and the red-team corpus need the maintainer's ruling; branches and pull requests only). pm-agent also ships repository skills for the procedures its agents repeat (<code>skills/adr-author</code>, <code>skills/phase-gate-review</code>, <code>skills/artifact-discipline</code>).</p>
+
+<h2 id="steering"><span class="n">56.6</span>Steering files, skills and hooks</h2>
+<p><span class="tag gen">Generic</span> A spec is about one change. Most of what an agent needs to know about a repository is true for every change, and belongs somewhere it is loaded every time. Four places, with different strengths:</p>
+<div class="tw"><table>
+<thead><tr><th>Place</th><th>Holds</th><th>Loaded</th><th>Enforced?</th></tr></thead>
+<tbody>
+<tr><td>Steering file: <code>AGENTS.md</code>, <code>CLAUDE.md</code>, Kiro steering, Spec Kit's constitution</td><td>Standing rules: data rules, never-do list, gates to run, where outputs go, when to stop and ask</td><td>Every session</td><td>No; it is an instruction</td></tr>
+<tr><td>Skill</td><td>A procedure used sometimes: write an ADR, run a phase-gate review</td><td>On demand</td><td>No</td></tr>
+<tr><td>Spec</td><td>This change: intent, behaviour, contracts, checks</td><td>For the task</td><td>Through its checks</td></tr>
+<tr><td>Hook, CI check, test</td><td>A rule a machine applies at an event: block a command, run the formatter, fail the build</td><td>Always</td><td>Yes</td></tr>
+</tbody></table></div>
+<p>The governance lesson of this book applies directly: <strong>an instruction is not a control</strong> (<a class="xref" data-ch="governed-action" href="governed-action.html">Chapter 16</a>). "Never weaken a test" in a steering file is a request; a CI check that fails when a test's assertion count drops, or a protected-path rule that needs a human approver, is a control. Put the rules that matter in both places: the prose explains, the machine enforces.</p>
+<p>Three habits keep steering files useful. Keep them short (ARB's fits on a page), because models follow short, specific rules better than long ones and a long file is diluted by everything else in context. Move procedures into skills, which load only when needed. And write each rule in response to a failure you saw, with the reason, so the next reader can tell whether it still applies.</p>
+<p><code>AGENTS.md</code> has become a shared convention read by many coding agents; Claude Code reads <code>CLAUDE.md</code> and, per its current documentation, <code>AGENTS.md</code> as well, and adds skills, hooks, subagents and plan mode <span class="tag ver">Verify</span>. The convention matters more than any one tool: a repository that states its rules once can switch agents without rewriting them.</p>
+
+<h2 id="executable"><span class="n">56.7</span>The executable half: checks that run</h2>
+<p><span class="tag gen">Generic</span> Prose is the part of a spec that people review; checks are the part that decides. The strongest specs make most of their requirements executable, using a ladder of techniques:</p>
+<div class="tw"><table>
+<thead><tr><th>Check</th><th>Turns which part of the spec into code</th><th>Tools</th></tr></thead>
+<tbody>
+<tr><td>Scenario tests</td><td>Given/When/Then examples</td><td><code>pytest</code>, <code>pytest-bdd</code>, <code>behave</code>, Cucumber</td></tr>
+<tr><td>Property-based tests</td><td>Requirements that hold for all inputs ("line count equals number of adds")</td><td>Hypothesis; Kiro derives properties from EARS requirements during design <span class="tag ver">Verify</span></td></tr>
+<tr><td>Contract tests</td><td>Frozen interfaces and schemas</td><td>JSON Schema or Pydantic exports, consumer-driven contracts (Pact)</td></tr>
+<tr><td>Static rules</td><td>Architecture constraints</td><td>Import firewalls, linters, type checks (<a class="xref" data-ch="chassis-seams-tests" href="chassis-seams-tests.html">Chapter 7</a>)</td></tr>
+<tr><td>Evals</td><td>Behaviour that depends on a model: the golden set</td><td>Eval suites with baselines (<a class="xref" data-ch="evals-as-gates" href="evals-as-gates.html">Chapter 23</a>)</td></tr>
+<tr><td>Falsifiers and mutation tests</td><td>The checks themselves: can they fail?</td><td>A deliberate break that must go red (<a class="xref" data-ch="proving-controls-fire" href="proving-controls-fire.html">Chapter 24</a>); <code>mutmut</code>, <code>cosmic-ray</code></td></tr>
+</tbody></table></div>
+<p>Kiro's documentation states the limit honestly: property-based tests derived from requirements are "evidence of correctness, not a proof". That is the right claim for every row of the table.</p>
+<div class="panel p-gotcha">
+  <span class="k">Gotcha · the builder's own tests</span>
+  <p>An agent that writes both the code and its tests can make them agree with each other and disagree with you. Passing tests then prove consistency, not correctness: that is the answer to the first prediction question. The fix is who writes the checks and when: the spec's author, or an independent agent, before the code exists. pm-agent's rule that T3 grades against a checklist T1 wrote <em>before</em> the build is this principle, and ARB's "every new proof needs a falsifier that goes red" is the check on the checks.</p>
+</div>
+
+<h2 id="alive"><span class="n">56.8</span>Keeping specs alive: drift, deltas and traceability</h2>
+<p><span class="tag gen">Generic</span> The day after merge, the spec starts to drift: a bug fix changes behaviour, a refactor renames an interface, an agent adds an option nobody specified. There are three honest answers, and one dishonest one (keeping a stale spec that still looks authoritative).</p>
+<ol>
+  <li><strong>Let it go.</strong> Spec-first, by design: the spec served the build, then the code and tests became the record. Archive it with the change so it is history, not reference. Right for most small and medium changes.</li>
+  <li><strong>Change by delta.</strong> Keep a current spec of the system's behaviour, and make every change a proposal that lists requirements <em>added, modified and removed</em>; when the change ships, the delta is merged into the current spec. OpenSpec is built on this model (a <code>specs/</code> source of truth and a folder per change, archived on completion), which is why it suits existing codebases. It is the third prediction's answer in tool form: fix the spec first, then the code.</li>
+  <li><strong>Trace and test the link.</strong> Give every requirement an id and carry it into tasks, commit messages and test names (<code>test_rl4_refuses_truncated_log</code>). A check that fails when a requirement has no test, or a test points at a requirement that no longer exists, keeps the spec and the suite honest. Spec Kit has a community extension for V-model traceability <span class="tag ver">Verify</span>.</li>
+</ol>
+<p><span class="tag own">Your builds</span> pm-agent combines the second and first answers: contracts frozen at a stage and changed only by a T1 ruling (a delta with an owner), everything else spec-first per phase, and <code>DECISIONS.md</code> as the log of rulings. What it lacks is a current, consolidated statement of product behaviour that a new reader could trust without replaying the phase kits. That is a legitimate choice for a build at this stage; it stops being one when a second team depends on it.</p>
+
+<h2 id="tools"><span class="n">56.9</span>The tools, compared</h2>
+<p><span class="tag gen">Generic</span> The tools are young, change monthly, and at least one major one changed its own model within a year. Learn the artefacts; treat the tools as interchangeable carriers. Status as checked on 2026-12-04 <span class="tag ver">Verify</span>:</p>
+<div class="tw"><table>
+<thead><tr><th>Tool</th><th>Shape</th><th>Level</th><th>Good at</th><th>Watch for</th></tr></thead>
+<tbody>
+<tr><td><strong>GitHub Spec Kit</strong> (MIT, Sept 2025)</td><td>A CLI (<code>specify init</code>) that installs commands into 30-plus coding agents: constitution → specify → clarify → plan → tasks → implement, with analyse and checklist steps; a branch per spec; extensions and presets</td><td>Spec-first</td><td>Agent-agnostic; a clear, inspectable workflow; works on existing code</td><td>Markdown volume; GitHub calls it an experiment; its maintainer has noted adherence drops after context compaction</td></tr>
+<tr><td><strong>Kiro</strong> (AWS)</td><td>An IDE and CLI with specs as <code>requirements.md</code> (EARS) → <code>design.md</code> → <code>tasks.md</code>, review gates, steering files and hooks</td><td>Spec-first, some anchoring</td><td>EARS by default; property-based tests traced from requirements</td><td>One heavy workflow even for small fixes; pricing changed to metered credits and drew complaints</td></tr>
+<tr><td><strong>OpenSpec</strong> (Fission-AI, MIT)</td><td>Lightweight CLI: a living <code>specs/</code> tree, change folders with requirement deltas, validate and archive</td><td>Spec-anchored</td><td>Existing codebases; small changes; the cheapest path to a current spec. Thoughtworks Radar moved it to Trial (Vol 35, Nov 2026)</td><td>Drift if changes are not archived; its verify step does not block</td></tr>
+<tr><td><strong>BMAD-METHOD</strong> (MIT)</td><td>Agent personas (analyst, product manager, architect, scrum master, developer, QA); a PRD and architecture sharded into story files</td><td>Spec-first, heavy</td><td>Greenfield products where the planning is the hard part</td><td>Steep learning curve; very heavy for small work (one vendor comparison timed hours against minutes for the same feature)</td></tr>
+<tr><td><strong>Task Master</strong></td><td>Parses a PRD into a dependency-ordered task graph, served over MCP</td><td>Plan and tasks only</td><td>Breaking a large spec into agent-sized tasks</td><td>Not a spec format; pair it with one</td></tr>
+<tr><td><strong>Tessl</strong></td><td>A registry of agent skills and usage specs for libraries, shipped; a spec-as-source framework in closed beta</td><td>Spec-as-source (aim)</td><td>Giving agents accurate library usage</td><td>Regeneration is non-deterministic; the MDD history in <a class="sref" href="#levels">56.2</a></td></tr>
+<tr><td><strong>Agent OS</strong> (Builder Methods)</td><td>Standards and product context for agents; version 3 (Jan 2026) dropped its durable spec files in favour of agents' plan modes</td><td>Spec-first, ephemeral</td><td>Standards as steering</td><td>A useful signal: durable specs were judged not worth their upkeep for its users</td></tr>
+<tr><td><strong>Plan modes</strong> (Claude Code, Cursor, others)</td><td>The agent researches read-only and proposes a plan for approval before editing</td><td>Spec-first, in miniature</td><td>Small and medium changes; zero setup</td><td>The plan lives in a chat unless you save it; no checks unless you ask for them</td></tr>
+</tbody></table></div>
+<p>The Thoughtworks Technology Radar placed spec-driven development at Assess in November 2025, warning about elaborate workflows, long spec files and a "bitter lesson" risk that better models make heavy process unnecessary; a year later it moved OpenSpec, the lightest tool, to Trial. Read together, the signal is clear: the practice is real, and the light, anchored end of it is winning.</p>
+
+<h2 id="sizing"><span class="n">56.10</span>Sizing the spec, and the economics of review</h2>
+<p><span class="tag asm">Assumption</span> A working rule, consistent with Piskala's "minimum rigour that removes ambiguity" and with Böckeler's "sledgehammer to crack a nut" warning:</p>
+<div class="tw"><table>
+<thead><tr><th>Change</th><th>Spec</th><th>Checks</th></tr></thead>
+<tbody>
+<tr><td>Typo, one-line fix, rename</td><td>None; the commit message</td><td>Existing suite</td></tr>
+<tr><td>Small feature in code the agent knows</td><td>A paragraph and the scenarios; plan mode</td><td>Scenario tests written first</td></tr>
+<tr><td>Feature across modules, or a new interface</td><td>The nine elements, a page or two; contracts marked frozen</td><td>Scenarios, a property, a contract test, a falsifier</td></tr>
+<tr><td>New subsystem, or anything touching governance semantics</td><td>A kit: spec, plan, tasks, decision rights; a human ratifies semantics</td><td>An independent checklist written before the build; evals; red team</td></tr>
+</tbody></table></div>
+<p>The second prediction has no universal answer, which is why it matters. Review cost is the reading time of the spec plus the reading time of the code you still have to read. A spec repays its cost only if it lets you read less code with more confidence, which it does when its checks run and its prose is short enough to read critically. A long spec that is skimmed is worse than none: it is skimmed review with a paper trail.</p>
+<p>Measure, don't argue. The SPEC lane tracks five numbers per piece of work: <strong>first-pass acceptance</strong> (did the first build pass the checks?), <strong>clarification count</strong> (questions the agent asked or should have), <strong>fix rounds</strong>, <strong>review minutes</strong>, and <strong>escaped defects</strong> found after merge. A ratio of spec words to changed lines is a useful smell, not a target. After ten pieces of work the numbers tell you your own right size.</p>
+
+<h2 id="scale"><span class="n">56.11</span>Scaling out: parallel agents, threads and context</h2>
+<p><span class="tag gen">Generic</span> One agent on one task is a pairing session. Several agents at once is a small team, and it needs the same things a team needs:</p>
+<ul>
+  <li><strong>Isolation.</strong> One task per working copy. Git worktrees give each agent its own checkout of the same repository; Claude Code can start sessions and subagents in worktrees <span class="tag ver">Verify</span>. Parallel tasks need disjoint files, or they collide at merge.</li>
+  <li><strong>An integration gate.</strong> Each task passes its own checks; the merged result passes the full suite. The gate is where parallel work becomes one product.</li>
+  <li><strong>Fresh context per stage.</strong> Long sessions accumulate stale assumptions, and compaction loses instructions. pm-agent's rule, "boot from files, not chat history", is the fix: the spec, the steering file and the decision log are the memory; the chat is disposable.</li>
+  <li><strong>Separate roles in separate contexts.</strong> A model reviewing its own work in the same context shares its blind spots. A different context is the minimum for review; a different model or a person is better where the stakes are high. That is T3's reason to exist.</li>
+  <li><strong>Budgets and stop rules.</strong> Time, tokens and attempts per task, written in the spec, so a stuck agent reports instead of looping.</li>
+</ul>
+<p><span class="tag own">Your builds</span> The T1/T2/T3 split is this section at thread level: each role in its own context, committed files as handoffs, and a gate between them. It scales by adding stages, not by running more builders in parallel, which keeps merge risk low and throughput modest. Parallel builders inside a stage are the next step the builds have not taken.</p>
+
+<h2 id="govern"><span class="n">56.12</span>Governing code an agent wrote</h2>
+<p><span class="tag gen">Generic</span> Code written by an agent is still your organisation's code. The governance questions are the familiar ones, asked with sharper edges:</p>
+<div class="tw"><table>
+<thead><tr><th>Concern</th><th>Control</th><th>In your builds</th></tr></thead>
+<tbody>
+<tr><td>Provenance</td><td>Record which agent and session produced each change, in commit trailers or PR metadata</td><td>Attribution lines required on every commit (pm-agent <code>CHARTER.md</code>)</td></tr>
+<tr><td>Semantic authority</td><td>The builder may not decide what a control, tier or policy means</td><td>T2 "makes no governance-semantic calls"; STOP and ask; D49</td></tr>
+<tr><td>Weakened checks</td><td>Protected paths for tests, policy and gates; falsifiers; non-vacuity tests</td><td>ARB <code>AGENTS.md</code> rules 2 and 3; non-vacuity tests (<a class="xref" data-ch="chassis-seams-tests" href="chassis-seams-tests.html">Chapter 7</a>)</td></tr>
+<tr><td>Dependencies</td><td>Review every new package; pin versions; watch for names an agent invented, which attackers register ("slopsquatting")</td><td>Dependency pins in pm-agent's <code>DECISIONS.md</code>; the import firewall</td></tr>
+<tr><td>Data and secrets</td><td>Synthetic data in agent sessions; secret scanning; least-privilege credentials</td><td>Synthetic <code>*.example.com</code> data only, in both repos</td></tr>
+<tr><td>Agent permissions</td><td>Permission modes, sandboxes, branch-and-PR only, no direct pushes to protected branches</td><td>ARB rule 7, branches and PRs only</td></tr>
+<tr><td>Review depth by risk</td><td>Code owners and mandatory human review on enforcement, policy and evidence paths; lighter review elsewhere</td><td>Phase gate plus T3 report per stage, committed under <code>docs/validation/</code></td></tr>
+</tbody></table></div>
+<p>The design principle is the one <a class="xref" data-ch="agent-development-lifecycle" data-sec="#withagents" href="agent-development-lifecycle.html#withagents">Chapter 34</a> calls separation of duties: the agent that builds does not rule on meaning, something else attacks the result, and a named person signs. Spec-driven development makes that principle cheap to apply, because the spec states in advance what the builder may decide and what it must escalate.</p>
+
+<h2 id="fail"><span class="n">56.13</span>Failure modes</h2>
+<div class="tw"><table>
+<thead><tr><th>Failure</th><th>Counter</th></tr></thead>
+<tbody>
+<tr><td>Spec theatre: long specs that nobody reads</td><td>Minimum rigour; review the checks, not the prose; measure review minutes</td></tr>
+<tr><td>The agent ignores the spec</td><td>Shorter steering and specs, fresh context per task, checks that fail loudly</td></tr>
+<tr><td>The builder writes its own acceptance tests</td><td>Checks written before code, by the spec author or an independent agent</td></tr>
+<tr><td>Ambiguity resolved silently</td><td>Decision rights in the spec; a STOP-and-ask rule; build-time choices logged for ruling</td></tr>
+<tr><td>Specifying the how instead of the what</td><td>Specify behaviour, contracts and constraints; let the plan choose the design, then review the plan</td></tr>
+<tr><td>One heavy workflow for every change</td><td>The sizing table; plan mode for small work</td></tr>
+<tr><td>Spec drift</td><td>Archive spec-first specs as history; deltas for anchored ones; requirement ids in tests</td></tr>
+<tr><td>Steering-file bloat</td><td>One page; procedures moved to skills; each rule tied to a failure</td></tr>
+<tr><td>Lost context between sessions</td><td>Boot from files; decision log; handoffs as committed files</td></tr>
+</tbody></table></div>
+
+<h2 id="client"><span class="n">56.14</span>In the room</h2>
+<div class="panel p-client">
+  <span class="k">In the room</span>
+  <ul>
+    <li><strong>"Isn't this waterfall again?"</strong> "Only if the spec is big and written once. What works is a small spec per change, acceptance checks that run, and a rule that a wrong spec is fixed before the code. Waterfall failed because change was expensive; agents make change cheap, which makes the spec the cheap place to think."</li>
+    <li><strong>"Should we standardise on Spec Kit, or Kiro?"</strong> "Standardise the artefacts: intent, EARS requirements, scenarios, frozen contracts, a one-page steering file, checks written first. The tools are a year old and one has already changed its model; artefacts in plain Markdown and tests survive a tool switch."</li>
+    <li><strong>"How do we know the coding agents are helping?"</strong> "First-pass acceptance, fix rounds, review minutes and escaped defects per change. Not lines of code, and not how fast the first draft appears."</li>
+  </ul>
+</div>
+
+<div class="panel p-verify">
+  <span class="k">Check before quoting</span>
+  <p>Tool features, licences, pricing and status change monthly here: Spec Kit's command set and extensions, Kiro's pricing and its correctness features, OpenSpec's commands, Tessl's beta, and coding agents' support for <code>AGENTS.md</code>, skills, hooks, subagents and worktrees. Radar rings are dated to an edition. Böckeler's survey predates several tool versions. Re-check the tool's own documentation before naming a feature, and say when you checked.</p>
+</div>
+
+<div class="panel p-future" data-trigger="pm-agent emits its next phase kit, ARB opens its next stage, or the Ship lane reaches S2">
+  <span class="k">Waiting on the builds</span>
+  <p>Add the first shadow-spec comparison (your spec against T1's kit for the same stage, R69) and the SPEC-lane measures once three pieces of work have them. If pm-agent adopts spec deltas or emits specs for its own users (LL-D2), add that worked example to <a href="#alive">56.8</a>. If the R74 analysis of the R1 fix rounds is done, replace the Assumption in <a href="#yourbuilds">56.5</a> with its finding.</p>
+</div>
+
+<h2 id="prove"><span class="n">56.15</span>Prove it</h2>
+<div class="panel p-prove">
+  <span class="k">Defend cold · SPEC lane</span>
+  <ol class="q">
+    <li><span class="lvl">Recall</span>The three levels of SDD, a tool at each, and what people edit after the first build at each level.</li>
+    <li><span class="lvl">Recall</span>The five EARS patterns, and which one covers the cases coding agents most often leave out.</li>
+    <li><span class="lvl">Apply</span>Write the spec for one Ship-lane periphery piece with the nine elements, five EARS requirements, two scenarios and one frozen contract. Build it with a coding agent in plan mode and record first-pass acceptance and clarifications (R68).</li>
+    <li><span class="lvl">Apply</span>Classify every R1 fix round by root cause: spec gap, spec ambiguity, agent ignored the spec, or verification gap. Which kind dominates, and what would have prevented it (R74)?</li>
+    <li><span class="lvl">Design</span>A review policy for AI-written code in a repository with governance controls: what needs a person, what needs an independent agent, what may merge on green (R75).</li>
+    <li><span class="lvl">Trade-off</span>pm-agent's kit-per-phase with frozen contracts against an OpenSpec-style living spec with deltas. When does the second become worth its upkeep?</li>
+  </ol>
+  <p class="small">Card candidates: <em>the minimum spec that removes ambiguity</em> · <em>checks before code, written by someone other than the builder</em> · <em>a wrong spec is fixed in the spec first</em> · <em>an instruction in a steering file is not a control</em> · <em>steering rules come from failures</em>.</p>
+</div>
+
+<h2 id="deeper"><span class="n">56.16</span>Further reading</h2>
+<ul>
+  <li><b>Articles.</b> Birgitta Böckeler, "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl" (martinfowler.com, October 2025): the taxonomy and the sharpest critique. Thoughtworks Technology Radar, Vol 33 (November 2025) on spec-driven development and Vol 35 (November 2026) on OpenSpec. GitHub's announcement of Spec Kit (GitHub Blog, September 2025).</li>
+  <li><b>Papers.</b> Piskala, "Spec-Driven Development: From Code to Contract" (arXiv 2602.00180, 2026). J. Ostroff, D. Makalsky and R. Paige, "Agile Specification-Driven Development" (XP 2004). A. Mavin, P. Wilkinson, A. Harwood and M. Novak, "Easy Approach to Requirements Syntax (EARS)" (IEEE RE 2009).</li>
+  <li><b>Books.</b> Gojko Adzic, <cite>Specification by Example</cite> (Manning, 2011). Kent Beck, <cite>Test-Driven Development: By Example</cite> (2002). Bertrand Meyer, <cite>Object-Oriented Software Construction</cite>, 2nd ed. (1997), on design by contract.</li>
+  <li><b>Tool documentation.</b> GitHub Spec Kit (repository and docs); Kiro docs on specs, steering, hooks and correctness; OpenSpec (Fission-AI repository); BMAD-METHOD; the <code>AGENTS.md</code> convention (agents.md); Claude Code docs on memory and <code>AGENTS.md</code>, skills, hooks, subagents and worktrees.</li>
+  <li><span class="tag own">Your builds</span> pm-agent <code>THREAD_MODEL.md</code>, <code>CLAUDE.md</code>, <code>docs/operating/R1_kit.md</code>, <code>docs/validation/</code>, <code>skills/</code>; ARB <code>AGENTS.md</code>, <code>CLAUDE.md</code>. In the learning repo, <code>maps/spec_driven_track.md</code> and <code>ship/PLAN.md</code>.</li>
+</ul>
+
+<nav class="pager" aria-label="Chapters">
+  <a href="design-interview.html"><small>Previous</small>55 · The design interview for governed agents</a>
+  <a href="index.html#contents"><small>Contents</small>All chapters</a>
+  <a href="appendix-glossary.html"><small>Next</small>A · Glossary</a>
+</nav>
+</main>
+</div>
+</body>
+</html>

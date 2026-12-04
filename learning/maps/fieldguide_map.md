@@ -1,7 +1,7 @@
 # Field Guide Map — the book, read through your reps
 
-**Updated:** 2026-10-30 · **Book:** *Architect's Field Guide*, edition 1 — 55 chapters, appendices A–I, platform facts as of 2026-10-21.
-**Open it:** `fieldguide/index.html` (local, links work offline) · `fieldguide/field-guide.pdf` (575 pages; phone, tablet, plane) · published copy (private): https://claude.ai/artifact/A18JhEfBV1x2tEKkXBeFmg
+**Updated:** 2026-12-04 · **Book:** *Architect's Field Guide*, edition 1.1 — 56 chapters in 11 parts, appendices A–I, platform facts as of 2026-10-21 (Ch56: 2026-12-04).
+**Open it:** `fieldguide/index.html` (local, links work offline) · `fieldguide/field-guide.pdf` (593 pages; phone, tablet, plane) · published copy (private): https://claude.ai/artifact/A18JhEfBV1x2tEKkXBeFmg
 
 ## The rule (L-22, L-23)
 
@@ -31,6 +31,7 @@ A chapter is the **consume** step. Its rep is the **defend** step. Reading never
 | Client framework (the book's name) | 11, 12, 45, 47, 48, 50, 51, 53 | Capstone B; anything you would say to a CDO or CISO |
 | The model gap | 8 → 9 → 10 | The MODEL lane |
 | Practice | 52 → 53 → 54 → 55 | The PROVE lane |
+| Directing coding agents | 34, 7, 24, then 56 | The SPEC lane (L-31): spec, checks first, agent builds |
 
 ## Chapters
 
@@ -140,6 +141,12 @@ Leave **Read** and **Defended** blank until true. Lanes as in `README.md`; "Caps
 | 53 | [Capstone B: a framework for a client estate](../fieldguide/capstone-b.html) | CAPSTONE B | R29 → B1–B2, R47 → B6, then B3–B5, B7 | | |
 | 54 | [Defending your builds](../fieldguide/defending-your-builds.html) | PROVE | R37 · R14 | | |
 | 55 | [The design interview for governed agents](../fieldguide/design-interview.html) | PROVE | R14 and every monthly drill | | |
+
+### Part XI — Building with coding agents (added 2026-12-04, L-31)
+
+| Ch | Chapter | Lane | Defended by | Read | Defended |
+|---|---|---|---|---|---|
+| 56 | [Spec-driven development with coding agents](../fieldguide/spec-driven-development.html) | SPEC | R68 §56.3–56.4 · R69 §56.5 · R70 §56.6 · R71 §56.7 · R73 §56.8 · R72 §56.9–56.10 · R74 · R76 §56.11 · R75 §56.12 | | |
 
 ## Appendices — what each is for in the learning system
 

@@ -28,6 +28,6 @@ Check before quoting → Waiting on the builds (register) → Prove it (defend q
 Build facts are dated; platform facts carry a *Facts as of* date in the chapter header. Re-check a chapter when the modules or services it cites change.
 
 ## Status
-All 55 chapters and appendices A–I are written (see the contents in `index.html`). Appendix H lists what each chapter is waiting for;
+All 56 chapters and appendices A–I are written (see the contents in `index.html`). Edition 1.1 (Dec 2026) added Part XI, Chapter 56 `spec-driven-development.html` (SPEC lane, L-31); new chapters are appended to `manifest.json` so earlier numbers never change. Appendix H lists what each chapter is waiting for;
 Appendix G lists findings in the builds and the learning system.
 Edit here, run the build, then ask the Learning Orchestrator to republish to the same URL.

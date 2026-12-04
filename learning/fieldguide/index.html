@@ -57,11 +57,11 @@
   <div>
     <div class="eyebrow">Governed agent systems · a field guide for the principal architect</div>
     <h1>Architect's Field Guide</h1>
-    <p class="lede">How to build, deploy, scale, operate, maintain, govern and defend enterprise agent systems: the agent mechanics, the model layer underneath, the rulebook and the machinery that enforces it, the system around the agent with the managed services of every major cloud, the lifecycle from first commit to retirement, the platforms, the law, and the operating model. Written against two working builds, so every claim can be traced to code, a decision or a test.</p>
+    <p class="lede">How to build, deploy, scale, operate, maintain, govern and defend enterprise agent systems: the agent mechanics, the model layer underneath, the rulebook and the machinery that enforces it, the system around the agent with the managed services of every major cloud, the lifecycle from first commit to retirement, the platforms, the law, the operating model, and how to direct the coding agents that build all of it. Written against two working builds, so every claim can be traced to code, a decision or a test.</p>
   </div>
   <div class="edition">
-    <span><b>Edition</b> 1 · October 2026</span>
-    <span><b>Chapters ready</b> <!--PROGRESS-->64 of 64<!--/PROGRESS--></span>
+    <span><b>Edition</b> 1.1 · December 2026</span>
+    <span><b>Chapters ready</b> <!--PROGRESS-->65 of 65<!--/PROGRESS--></span>
     <span><b>Builds read</b> aicoe-reference-build · pm-agent</span>
     <span><b>Facts as of</b> 2026-10-21 unless a chapter says otherwise</span>
   </div>
@@ -98,11 +98,12 @@
   <div class="path"><b>System design</b><span class="seq" data-path="edge-api-design … capacity-cost-regions , then design-interview">25 … 33, then 55</span><p>One chapter per SYSTEMS rep; each feeds a section of <code>design/pm-agent-at-scale.md</code>.</p></div>
   <div class="path"><b>Client framework</b><span class="seq" data-path="governance-when-software-acts , reference-model , across-platforms , agt-through-your-build , standards-law-crosswalk , aicoe-operating-model , readiness-first-90-days , capstone-b">11, 12, 45, 47, 48, 50, 51, 53</span><p>Capstone B, and anything you would say to a CDO or CISO.</p></div>
   <div class="path"><b>The model gap</b><span class="seq" data-path="transformers-tokens → inference-serving → model-choice-risk">8 → 9 → 10</span><p>The MODEL lane: the part none of your code teaches.</p></div>
+  <div class="path"><b>Directing coding agents</b><span class="seq" data-path="agent-development-lifecycle , chassis-seams-tests , proving-controls-fire , then spec-driven-development">34, 7, 24, then 56</span><p>The SPEC lane: write the spec yourself, let an agent build, and accept only what checks you wrote first can show.</p></div>
   <div class="path"><b>Practice</b><span class="seq" data-path="capstone-a → capstone-b → defending-your-builds → design-interview">52 → 53 → 54 → 55</span><p>The PROVE lane: govern an agent by hand, design a client framework, defend the builds, run the interview.</p></div>
 </div>
 
 <h2 id="onepage">The book on one page</h2>
-<p>Fifteen ideas. Every chapter expands at least one, and most come with a decision in your builds you can point to.</p>
+<p>Sixteen ideas. Every chapter expands at least one, and most come with a decision in your builds you can point to.</p>
 <ol class="ideas">
   <li><div><b>An instruction is not a control.</b>A control is a deterministic mechanism on the only path to the effect, plus a test that proves it refuses. The first live agent checked the order and refunded anyway. (<a class="xref" data-ch="governed-action" href="governed-action.html">Chapter 16</a>)</div></li>
   <li><div><b>Mediate completely, then prove the layers agree.</b>Every side effect passes one chokepoint; agents you didn't build go through a gateway that drives the same plane, and an equivalence test shows both paths decide the same way. (<a class="xref" data-ch="governed-action" href="governed-action.html">Chapter 16</a>, <a class="xref" data-ch="across-platforms" href="across-platforms.html">Chapter 45</a>)</div></li>
@@ -119,6 +120,7 @@
   <li><div><b>Platforms supply enforcement points; the rulebook is yours.</b>Learn the managed services of every major platform, because clients run on all of them. Centralise rules, registry and evidence; federate enforcement to each platform's native controls plus a shared checkpoint in front of the systems that matter. (<a class="xref" data-ch="across-platforms" href="across-platforms.html">Chapter 45</a>, <a class="xref" data-ch="appendix-service-map" href="appendix-service-map.html">Appendix I</a>)</div></li>
   <li><div><b>Read every framework through a build.</b>A toolkit, a standard or a law is understood when it is mapped to your components and the overlap is measured; claims about it are versioned and reproducible, and coverage is four numbers, never one. (<a class="xref" data-ch="agt-through-your-build" href="agt-through-your-build.html">Chapter 47</a>, <a class="xref" data-ch="standards-law-crosswalk" href="standards-law-crosswalk.html">Chapter 48</a>)</div></li>
   <li><div><b>Start from what is running.</b>Inventory, tiering, approvals and a kill switch on the riskiest agents come before any target-state design; the operating model's job is to make the governed way the fast way. (<a class="xref" data-ch="readiness-first-90-days" href="readiness-first-90-days.html">Chapter 51</a>, <a class="xref" data-ch="aicoe-operating-model" href="aicoe-operating-model.html">Chapter 50</a>)</div></li>
+  <li><div><b>Specify what must hold; write the checks first.</b>A coding agent builds what you wrote, gaps included. Use the smallest spec that removes ambiguity, have someone other than the builder write the acceptance checks before the code, and fix a wrong spec before the code. (<a class="xref" data-ch="spec-driven-development" href="spec-driven-development.html">Chapter 56</a>)</div></li>
 </ol>
 
 <h2 id="contents">Contents</h2>
@@ -229,6 +231,12 @@
   <div class="chap" id="c-defending-your-builds"><span class="cn">54</span><span class="ct"><a href="defending-your-builds.html">Defending your builds</a></span><span class="st done">Ready</span><span class="cs">The questions a GTM team, a client CISO, an auditor and an interviewer will ask about both builds, with evidence-backed answers and honest limits.</span><span class="cm">PROVE · T1_SELF_REVIEW</span></div>
   <div class="chap" id="c-design-interview"><span class="cn">55</span><span class="ct"><a href="design-interview.html">The design interview for governed agents</a></span><span class="st done">Ready</span><span class="cs">Requirements, capacity, API, design, deep dives and trade-offs, worked on three twist scenarios.</span><span class="cm">PROVE</span></div>
 </div>
+<div class="part" id="p11">
+  <span class="pi">PART XI</span>
+  <h3>Building with coding agents</h3>
+  <p class="pd">Directing coding agents from written specifications: spec-driven development, steering files, checks that run, keeping specs alive, and governing code an agent wrote.</p>
+  <div class="chap" id="c-spec-driven-development"><span class="cn">56</span><span class="ct"><a href="spec-driven-development.html">Spec-driven development with coding agents</a></span><span class="st done">Ready</span><span class="cs">Writing specifications a coding agent can build from: the three levels, EARS and scenarios, steering files, checks written before code, deltas and drift, the tools compared, sizing and review economics, and governing AI-written code.</span><span class="cm">SPEC · R68–R76 · LL3 · LL-D2</span></div>
+</div>
 <div class="part" id="pa">
   <span class="pi">APPENDICES</span>
   <h3>Appendices</h3>
@@ -267,5 +275,6 @@
 <h2 id="edition">About this edition</h2>
 <p>The chapter files live in <code>genai-agent-mastery/learning/fieldguide/</code> and are published here from that folder. A small build script keeps chapter numbers, cross-references, section and figure numbers, and the living register consistent, so chapters can be reordered without broken links. Facts read from the builds carry the date they were read; when a build module changes, the chapter that cites it is due a refresh, and <a class="xref" data-ch="appendix-register" href="appendix-register.html">Appendix H</a> says what each chapter is waiting for. Things found wrong while writing, in the builds or the learning system, are listed in <a class="xref" data-ch="appendix-findings" href="appendix-findings.html">Appendix G</a>.</p>
 <p>Four appendices assemble themselves from the chapters at every build, so they cannot drift: the reading map (<a class="xref" data-ch="appendix-reading" href="appendix-reading.html">Appendix E</a>), the card bank (<a class="xref" data-ch="appendix-cards" href="appendix-cards.html">Appendix F</a>), the living register (<a class="xref" data-ch="appendix-register" href="appendix-register.html">Appendix H</a>) and the foundation half of the service map (<a class="xref" data-ch="appendix-service-map" href="appendix-service-map.html">Appendix I</a>). The control catalog (<a class="xref" data-ch="appendix-control-catalog" href="appendix-control-catalog.html">Appendix B</a>) and the decision index (<a class="xref" data-ch="appendix-decisions" href="appendix-decisions.html">Appendix D</a>) are generated from the builds' own files by the scripts in <code>tools/</code>. <a href="field-guide.pdf">A PDF edition</a> (one file, A4, with bookmarks and working internal links) is published beside this page for offline reading and printing; <code>tools/make_pdf.py</code> regenerates it.</p>
+<p>Edition 1.1 (December 2026) adds Part XI, <a class="xref" data-ch="spec-driven-development" data-style="title" href="spec-driven-development.html">Chapter 56, Spec-driven development with coding agents</a>, written when a review of the learning map found that spec-driven development with coding agents was covered only as a glance at the tools. Chapters 1 to 55 are unchanged apart from the contents, the reading paths and the pagers.</p>
 
 </div>

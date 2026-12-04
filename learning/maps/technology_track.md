@@ -63,6 +63,7 @@ Inventory taken from both builds' `pyproject.toml`, Dockerfiles, compose files, 
 | TC-16 | **Prompt lifecycle: management, evaluation, optimisation, caching** (+ model registry) | ★ Langfuse prompt management · ★ PromptHub · ★ promptfoo (OpenAI-owned since 2026, open source [Verify]) · ★ DSPy + GEPA · provider prompt caching (Gemini, Anthropic, OpenAI) · gateway semantic cache · MLflow · Vertex prompt management and Model Registry · LangSmith Hub | PM prompts in the repo; ARB config digest covers governing config | T20–T23 (prompts), T17 (model registry) |
 | TC-18 | **Open-source agent harnesses** | ★ OpenHands · ★ Goose · ★ opencode · DeepSeek Harness (preview, DeepSeek-only) · Cline · Hermes Agent · Aider | — (your builds hand-roll their own harness) | T19 — run the same small coding task through two of them; compare loop, permissions, sandbox, logs |
 | TC-17 | **Security testing / red-team** | ★ garak · ★ PyRIT · promptfoo red-team | ARB red-team corpus | T18 |
+| TC-19 | **Spec-driven development tooling** (L-31) | ★ GitHub Spec Kit · ★ OpenSpec · ★ Kiro · plan modes (Claude Code and others) · BMAD-METHOD · Task Master · Tessl · Agent OS | Your builds' own method: PM phase kits, ARB `AGENTS.md`, PM `skills/` | R72 in the SPEC lane (not a T-lab) |
 
 ## Lab order (low priority, about one every 2 weeks)
 Ordered so each lab lands on something a current OWN or SYSTEMS rep is already teaching.

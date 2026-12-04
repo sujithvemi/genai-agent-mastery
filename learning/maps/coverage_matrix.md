@@ -1,6 +1,6 @@
 # Coverage Matrix — what you need × where you learn it
 
-**Updated:** 2026-11-23 (sync: PM R1-S5-prep — comment dedupe fallback, approve what is sent; earlier 2026-11-16 sync: PM R1-S4…S6 executors, idempotency, MCP pinning, CI; ARB GR1 standards recount; earlier 2026-11-01: PM R1-S2/S3 cells; earlier: field guide added as the consume source; sections D3–D4 added). **Goal it serves:** build, govern and defend production enterprise agent systems on GCP (principal-architect level).
+**Updated:** 2026-11-30 (sync: PM R1-S5-ready — HITL and idempotency cells; earlier 2026-11-23 sync: PM R1-S5-prep — comment dedupe fallback, approve what is sent; earlier 2026-11-16 sync: PM R1-S4…S6 executors, idempotency, MCP pinning, CI; ARB GR1 standards recount; earlier 2026-11-01: PM R1-S2/S3 cells; earlier: field guide added as the consume source; sections D3–D4 added). **Goal it serves:** build, govern and defend production enterprise agent systems on GCP (principal-architect level).
 **Read this as:** for each topic, your *own code* is the primary teacher (OWN). The **field guide** (**FG**, `fieldguide/`) is the consume step that explains it through that code. External resources only add depth (GROUND) or test you under interview pressure (PROVE).
 
 Codes — **ARB** = aicoe-reference-build · **PM** = project_management_building_agent · **GAM** = genai-agent-mastery (your hand-written repo)
@@ -25,7 +25,7 @@ Status — 🟩 in your code (learn by tracing) · 🟨 partly in code · 🟥 n
 | Control catalog, fleet-first tiering, gate | ARB `governance/catalog.py`, `governance/tiering`, `governance/gate`; root `governance/catalog` | FG Ch13–15, App. B · Ledger P2 | 🟩 |
 | PEP/PDP, policy-as-code (OPA/Rego, Cedar) | `chokepoint.py`, `enforcement/plane.py`, `platform/policy/{opa,rego,cedar}.py`, `governance/policies/rego/tool_call.rego`; PM `governance/policies/eligibility/{eligibility,actions}.rego` (R1-S3: `denials` set under GBL-DENY-01, Rego error → deny, mutation sweep kill rate 1.0 — `evals/mutation_eligibility.py`) | FG Ch16–17 · Ledger P3 | 🟩 |
 | Identity, delegation, capability tokens | ARB `enforcement/tokens.py` (1.2k lines), `platform/identity` | FG Ch18, Ch27 · OAuth token exchange (RFC 8693) | 🟩 |
-| HITL approval, separation of duties | ARB `approval_ui/`, PM `platform/approval` + batched grant over an action-hash manifest `actions/batch.py` (D-PM-R1-6); approve what is sent — the grant binds the SHA-256 of the profiled comment body the approver saw, the executor refuses on mismatch (`actions/approval.py`, `platform/jira/mcp_write.py`, D-PM-R1-184) | FG Ch19 · Ledger P3/P4 | 🟩 |
+| HITL approval, separation of duties | ARB `approval_ui/`, PM `platform/approval` + batched grant over an action-hash manifest `actions/batch.py` (D-PM-R1-6); approve what is sent — the grant binds the SHA-256 of the profiled comment body the approver saw, the executor refuses on mismatch (`actions/approval.py`, `platform/jira/mcp_write.py`, D-PM-R1-184); live execution only through one registered surface whose grant group opt-in must bind every item hash (`actions/live_execute.py`, D-PM-R1-225); a requester-confirmed comment is in the request lane, opt-in follows the lane (D-PM-R1-215) | FG Ch19 · Ledger P3/P4 | 🟩 |
 | Evidence: hash chain, redaction, signing, anchoring | ARB `evidence/{writer,chain,redaction,anchoring}.py`, `platform/signing.py` (Ed25519 + Cloud KMS) | FG Ch22 · Ledger P0/P4 | 🟩 |
 | Prompt injection, guardrails, content screens | PM `agents/guardrails` (3.5k; frozen structural guard, ADR-0005 containment by construction — seam built R1-S0: typed actions `actions/union.py`, Rego eligibility `platform/policy/eligibility.py`, sanitiser; all adopted-repo text is free-text lane, D-PM-R1-30; R1-S3: action gate `actions/pipeline.py`, provenance lanes `actions/provenance.py`, confirmed typed RequestScope `actions/request_scope.py` replaced NL scoping, D-PM-R1-74; hostile-planner gate CLOSED with both gated counts 0, D-PM-R1-94), ARB `enforcement/guardrails.py`, `platform/screening`, `platform/classifier` + `enforcement/classifier_gate.py` (D52 monotone, CTL-0025) | FG Ch20 · OWASP Agentic Top 10; Himanshu #8 Llama Guard | 🟩 |
 | Red-teaming & assurance | ARB P5 + `docs/`; PM P5 report; PM R1 hostile-planner gate spec `governance/hostile_gate.py` (0 attacker-originated executed effects, harness at S3) | FG Ch24 · Ledger P5 | 🟩 |
@@ -77,13 +77,26 @@ Covered in depth in **`maps/system_design_track.md`** (SD-01…SD-16: edge & rou
 | One capability map and governance across platforms | ARB gateways as one enforcement path for any framework (E3) | FG Ch45, App. I | 🟨 |
 | Independent tools, build vs buy | TECH-lane bake-offs | FG Ch46 | 🟨 |
 
+## D5. Building with coding agents (FG Part XI, SPEC lane, L-31)
+
+| Topic | Where | Source | Status |
+|---|---|---|---|
+| Spec anatomy: intent, non-goals, EARS requirements, scenarios, frozen contracts, decision rights | PM phase kits (`docs/operating/R1_kit.md`), written by T1, approved by you | FG Ch56 §56.3 · R68 | 🟨 (read, not yet written by you) |
+| The spec-driven loop with review gates; independent validation | PM T1/T2/T3 (`THREAD_MODEL.md`), T3 reports in `docs/validation/` | FG Ch56 §56.4–56.5 · R69, R74 | 🟨 |
+| Steering files, skills and hooks | ARB `AGENTS.md`; PM `CLAUDE.md`, `skills/` | FG Ch56 §56.6 · R70 | 🟨 |
+| Checks before code: scenarios, properties, contract tests, falsifiers, mutation | ARB falsifiers, PM mutation and hostile gates | FG Ch56 §56.7, Ch24 · R71 | 🟨 |
+| Keeping specs alive: deltas, traceability, drift | PM frozen contracts + `DECISIONS.md`; no living product spec | FG Ch56 §56.8 · R73 | 🟥 |
+| SDD tools: Spec Kit, Kiro, OpenSpec, BMAD, Task Master, Tessl | — | FG Ch56 §56.9 · R72 | 🟥 |
+| Parallel agents, worktrees, context budgets | — (one builder per stage) | FG Ch56 §56.11 · R76 | 🟥 |
+| Governing AI-written code | ARB `AGENTS.md` rules, PM T2 "no semantic calls" | FG Ch56 §56.12 · R75 | 🟨 |
+
 ## E. Software & systems foundations
 
 | Topic | Where | Source | Status |
 |---|---|---|---|
 | Typed Python: Protocols, pydantic v2, mypy strict | everywhere | FG Ch7 | 🟩 |
 | Testing strategy (850+ tests, fakes, determinism) | ARB `tests/`; PM mutation testing of the Rego policy (`evals/mutation_eligibility.py`, 226 mutants, kill 1.0) + harness falsifiers (`evals/hostile_gate.py`) | FG Ch7, Ch24 · Ledger P0/P1 | 🟩 |
-| Idempotency, caching | ARB `enforcement/idempotency.py`, PM `platform/cache`; PM durable effect idempotency: signed write-ahead intent + completion, Jira idempotency markers as the authoritative dedupe, reconcile on restart (`platform/executors/intent.py`, `dispatch.py`; D-PM-R1-123, -139), natural dedupe of links by read-back (D-PM-R1-143); comments since 2026-11-20 skip only on an exact signed-log entry, a loose read-back match → HOLD (`platform/jira/comment_gate.py`, D-PM-R1-183) | FG Ch25 §25.5, Ch28 · redis PDF (pick) | 🟩 |
+| Idempotency, caching | ARB `enforcement/idempotency.py`, PM `platform/cache`; PM durable effect idempotency: signed write-ahead intent + completion, Jira idempotency markers as the authoritative dedupe, reconcile on restart (`platform/executors/intent.py`, `dispatch.py`; D-PM-R1-123, -139), natural dedupe of links by read-back (D-PM-R1-143); comments since 2026-11-20 skip only on an exact signed-log entry, a loose read-back match → HOLD (`platform/jira/comment_gate.py`, D-PM-R1-183); since 2026-11-24 comments are not a live effect in R1 at all (D-PM-R1-224) — the live chunk path looks up every create by its idempotency marker and reads each created key back (`actions/live_execute.py`, D-PM-R1-225) | FG Ch25 §25.5, Ch28 · redis PDF (pick) | 🟩 |
 | Reliability patterns (timeouts, breakers, bulkheads, budgets) | partial: gateways, budgets; ARB `evals/retry.py` (bounded retry of effect-free attempts on 429, E5.1); PM `platform/bounded.py` (deny on timeout in every fail-closed path, D-PM-R1-18) | FG Ch29 · stability-patterns PDFs (core) | 🟨 |
 | Databases & state (Postgres, Firestore) | PM Postgres checkpointer + memory store (both ran for real at P5 close); ARB `platform/state` (Firestore: contended txn → `StateUnavailableError`; `local.py`); PM product ledger as a derived SQLite index `ledger/store/sqlite.py` (ADR-0007) | FG Ch28 · Hussein Postgres (pick) | 🟨 |
 | Distributed systems (replication, partitioning, consensus, streams) | — | FG Ch26, Ch28 · **DDIA 2e** (pick chapters); Fanout System Design (modules 03–08); Arpit pre-reqs (R20, R59, R60) | 🟥 |
@@ -103,4 +116,5 @@ Covered in depth in **`maps/system_design_track.md`** (SD-01…SD-16: edge & rou
 - **Your code already teaches ~80% of the target** — the work is *owning* it, not finding new material.
 - **Real gaps (🟥) in your code:** distributed systems, multi-region & DR, the non-Google platforms, and the whole model layer. These are unchanged by the book: the code still doesn't teach them.
 - **What changed on 2026-10-30:** every gap now has a consume source (FG Parts II, V–VII, App. I) and a rep that defends it (R07, R13, R20, R38–R43, R45, R48). The gap is reps, not material.
+- **Added 2026-12-04 (L-31):** directing coding agents from your own specs was a hidden gap — your builds use the method, but Claude drafted every kit. Section D5 and the SPEC lane (R68–R76) cover it; FG Ch56 is the consume step.
 - **No further searching needed right now.** The radar watches for genuinely new *concepts*; new tools for existing concepts are logged, not learned.

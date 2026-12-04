@@ -60,7 +60,7 @@ src = os.path.join(BOOK, '_pdf_edition.html')
 open(src, 'w', encoding='utf-8').write(doc)
 
 FOOT = ('<div style="font-size:7pt;width:100%;padding:0 15mm;color:#888;font-family:Archivo,Arial,sans-serif;'
-        'display:flex;justify-content:space-between"><span>Architect\'s Field Guide · edition 1 · October 2026</span>'
+        'display:flex;justify-content:space-between"><span>Architect\'s Field Guide · edition 1.1 · December 2026</span>'
         '<span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>')
 dest = os.path.join(BOOK, 'field-guide.pdf')
 try:

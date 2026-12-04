@@ -61,6 +61,12 @@
    "desc": "Turning knowledge into proof: the two capstones, defending your builds under questioning, and the design interview."
   },
   {
+   "id": "p11",
+   "roman": "XI",
+   "name": "Building with coding agents",
+   "desc": "Directing coding agents from written specifications: spec-driven development, steering files, checks that run, keeping specs alive, and governing code an agent wrote."
+  },
+  {
    "id": "pa",
    "roman": "",
    "name": "Appendices",
@@ -507,6 +513,14 @@
    "title": "The design interview for governed agents",
    "syn": "Requirements, capacity, API, design, deep dives and trade-offs, worked on three twist scenarios.",
    "meta": "PROVE"
+  },
+  {
+   "n": "56",
+   "part": "p11",
+   "slug": "spec-driven-development",
+   "title": "Spec-driven development with coding agents",
+   "syn": "Writing specifications a coding agent can build from: the three levels, EARS and scenarios, steering files, checks written before code, deltas and drift, the tools compared, sizing and review economics, and governing AI-written code.",
+   "meta": "SPEC · R68–R76 · LL3 · LL-D2"
   },
   {
    "n": "A",

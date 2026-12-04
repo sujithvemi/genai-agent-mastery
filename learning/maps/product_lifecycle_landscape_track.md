@@ -28,7 +28,7 @@
 |---|---|---|---|
 | **LL1** | In-tool PM agents | Atlassian Rovo agents + Rovo MCP, Linear Agent, Notion Custom Agents; skim Asana, monday, ClickUp | 45 m |
 | LL2 | Upstream product tools | Productboard Spark (+ its MCP), ChatPRD (+ its MCP); skim Jira Product Discovery | 40 m |
-| LL3 | Spec-driven development | GitHub Spec Kit, Kiro specs, OpenSpec, BMAD, Task Master, Tessl, SpecStory | 60 m |
+| LL3 | Spec-driven development | **Moved to the SPEC lane (L-31):** practised as R72, a bake-off of Spec Kit, OpenSpec and Kiro on one feature, with the rest (BMAD, Task Master, Tessl, SpecStory) glanced from FG Ch56 §56.9 | — |
 | LL4 | Coding agents as executors | Claude Code (headless / SDK), Codex CLI + SDK, Copilot coding agent + CLI, `opencode serve`, Antigravity CLI | 45 m |
 | LL5 | Agent protocols | MCP vs ACP (Agent Client Protocol) vs A2A; the "ACP" name clash | 40 m |
 | LL6 | Decision models | Jev (TypeSafe System One) vs LLM structured output | 30 m |
@@ -41,7 +41,7 @@
 | Rep | Topic | What you do |
 |---|---|---|
 | LL-D1 | **ACP as the executor contract** | Drive one ACP agent (Goose or OpenHands, both ACP-native and open source) from a small script; handle `session/request_permission`; map it to pm-agent's approval gate. Then hit `opencode serve`'s `/doc` and permission endpoint as the hosted fallback. |
-| LL-D2 | **Spec formats pm-agent should emit** | `specify init` (Spec Kit) and `openspec init` in a scratch repo; write one requirement through both; decide what pm-agent should emit or consume. |
+| LL-D2 | **Spec formats pm-agent should emit** | `specify init` (Spec Kit) and `openspec init` in a scratch repo; write one requirement through both; decide what pm-agent should emit or consume. Do it after R72 and reuse its notes; FG Ch56 §56.8–56.9. |
 | LL-D3 | **Atlassian's direction** | Rovo MCP hands-on (read + one write with your Jira testers' site); track the planned Jira agent features from the 6 Oct 2026 announcement. |
 | LL-D4 | **Productboard Spark MCP** | Only if a trial is available: read a spec from a coding agent; note how spec IDs could map to pm-agent requirement IDs. |
 | LL-D5 | **Traceability prior art** | sphinx-needs' need/link model vs the pm-agent ledger's artefact kinds and link checks; what to borrow. |

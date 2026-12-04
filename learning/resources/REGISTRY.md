@@ -1,6 +1,6 @@
 # Resource Registry — every saved resource, one verdict each
 
-**Updated:** 2026-10-30 · **Rule:** a resource earns time only through a rep. Nothing here is a "someday read".
+**Updated:** 2026-12-04 · **Rule:** a resource earns time only through a rep. Nothing here is a "someday read".
 
 | Verdict | Meaning |
 |---|---|
@@ -110,11 +110,31 @@ Surveyed by sender over ~10 months; older pages not exhaustive. Topic for lesser
 | PromptHub | Hosted prompt management (versions, environments, testing); free plan [Verify limits] | **PICK** in T20 | T20 |
 | Langfuse prompt management | Prompt versions and labels in the Langfuse you already run for tracing | **CORE** in T20 | T20, R52 |
 
+## 3d. Added 2026-12-04 — spec-driven development (SPEC lane, L-31)
+
+Facts as of 2026-12-04 [Verify at use]. The consume step for all of these is FG Ch56; nothing here is read outside a SPEC rep (R7).
+
+| Resource | What it is | Verdict | Where it lands |
+|---|---|---|---|
+| Birgitta Böckeler, "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl" (martinfowler.com, Oct 2025) | The three levels (spec-first, spec-anchored, spec-as-source) and the sharpest critique (review burden, problem-size fit) | **CORE** | R72, R74 |
+| Thoughtworks Technology Radar Vol 33 (Nov 2025) and Vol 35 (Nov 2026) | SDD at Assess with cautions; OpenSpec moved to Trial | **SKIM** after R72 | R72 |
+| Piskala, "Spec-Driven Development: From Code to Contract" (arXiv 2602.00180, 2026) | Survey: spec-anchored as the sweet spot; minimum rigour that removes ambiguity; enforce by BDD, contract tests, CI | **SKIM** after R74 | R74 |
+| Mavin et al., EARS (IEEE RE 2009) | The five requirement patterns | **CORE** (in Ch56 §56.3) | R68, R71 |
+| Gojko Adzic, *Specification by Example* (2011) | Executable examples as the spec | **PICK** — one chapter when R71 needs it | R71 |
+| GitHub Spec Kit (MIT) | CLI + agent commands: constitution → specify → clarify → plan → tasks → implement | **CORE** in R72 | R72, LL-D2 |
+| OpenSpec (Fission-AI, MIT) | Living specs + change deltas, validate, archive | **CORE** in R72, R73 | R72, R73, LL-D2 |
+| Kiro (AWS) | IDE/CLI: EARS requirements → design → tasks; steering, hooks, property-based tests; metered pricing [Verify] | **CORE** in R72 if the free tier allows | R72 |
+| BMAD-METHOD (MIT) | Persona-based agile planning (PRD → architecture → stories) | **SKIM** — heavy for your scale | R72 (glance) |
+| Task Master | PRD → dependency-ordered task graph over MCP | **SKIM** | R72 (glance) |
+| Tessl | Spec-as-source aim; skills/spec registry shipped, generator in beta | **PARK** — revisit when the generator is generally available | radar |
+| Agent OS (Builder Methods) | Standards as steering; v3 dropped durable specs for plan mode | **SKIM** | R72 (glance) |
+| `AGENTS.md` convention; Claude Code docs (memory and AGENTS.md, skills, hooks, subagents, worktrees) | How coding agents load repo rules; the mechanics of steering and parallel sessions | **CORE** | R70, R75, R76 |
+
 ## 4. Existing curated material (kept, re-purposed)
 
 | Item | Verdict |
 |---|---|
-| `learning/fieldguide/` — *Architect's Field Guide*, edition 1 (55 chapters, appendices A–I, PDF) | **CORE** — the consume step for every rep (L-23). Appendix E lists the further reading behind each chapter; anything there that is not in this registry earns time only through a rep (R7) |
+| `learning/fieldguide/` — *Architect's Field Guide*, edition 1.1 (56 chapters, appendices A–I, PDF) | **CORE** — the consume step for every rep (L-23). Appendix E lists the further reading behind each chapter; anything there that is not in this registry earns time only through a rep (R7) |
 | `Governance/_Agentic_Governance_Mastery/library/L0…L9` guides | **PICK** — the per-layer index you search when a gap needs a resource |
 | Learning Ledgers in both repos | **CORE** — the Defend reps |
 | `Learning_Methodology.md` (Socratic + consume-first) | **CORE** — how rep sessions are coached |
