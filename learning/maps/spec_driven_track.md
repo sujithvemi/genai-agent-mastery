@@ -58,6 +58,6 @@ This lane practises the other half: **you write the spec and the checks; a codin
 
 ## Links to other lanes
 - **Ship (L-30):** SH7 — anything Claude builds for the learning agent is periphery and is built from your written spec with checks first. Core stays hand-written (SH1).
-- **LANDSCAPE:** LL3 is absorbed into R72; LL-D2 (what pm-agent should emit or consume) stays a landscape deep dive and can reuse R72's notes.
+- **LANDSCAPE:** retired (L-32). LL3 lives on as R72; LL-D2 (what pm-agent should emit or consume) went to the archive with the lane, and R72's notes can feed the strategy thread instead.
 - **TECH:** TC-19 in `maps/technology_track.md` lists the SDD tools; the bake-off is R72, not a T-lab.
 - **OWN:** R69 and R74 read the builds' kits and decision logs — the best Trace material you have for how a spec was written and where it leaked.

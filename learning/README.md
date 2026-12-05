@@ -3,7 +3,7 @@
 **Version:** v3 · 2026-10-13 · supersedes the v1/v2 mastery program (archived in `Governance/_Agentic_Governance_Mastery/_archive_v2/`).
 **Charter (L-27):** this is your personal Claude — no clients. Client work happens in your enterprise Claude; a future personal-consulting client gets its own project. Everything here is synthetic or public.
 **Owner:** Sujith. **Orchestrator:** the "Learning Orchestrator" thread in the Governance project.
-**Updated:** 2026-10-30 — the *Architect's Field Guide* (edition 1, 55 chapters) is now the consume step for every rep (L-23); SYSTEMS gained SD-13…SD-16 for the agent lifecycle (L-24). 2026-10-31 — `maps/capability_gap_register.md` records what is still missing to evaluate, compose, decide and build platform components; it opens after the current queue (L-26). 2026-11-28 — Ship lane: build, deploy and operate the learning agent by hand (L-30). 2026-12-04 — SPEC lane: write specs and direct coding agents from them; field guide edition 1.1 adds Ch56 (L-31).
+**Updated:** 2026-10-30 — the *Architect's Field Guide* (edition 1, 55 chapters) is now the consume step for every rep (L-23); SYSTEMS gained SD-13…SD-16 for the agent lifecycle (L-24). 2026-10-31 — `maps/capability_gap_register.md` records what is still missing to evaluate, compose, decide and build platform components; it opens after the current queue (L-26). 2026-11-28 — Ship lane: build, deploy and operate the learning agent by hand (L-30). 2026-12-04 — SPEC lane: write specs and direct coding agents from them; field guide edition 1.1 adds Ch56 (L-31). **2026-12-05 — catch-up sprint until 3 Jan (L-32):** `NEXT.md`'s sprint table is the queue, the comprehension ladder in `maps/comprehension_map.md` §0 is the measure, and most lanes are frozen or parked until then.
 
 ## The one idea
 
@@ -32,7 +32,7 @@
 | **MODEL** | 1 of every 6 | Transformers → inference/serving → model choice, the gap none of your code teaches | field guide Part II (Ch 8–10) · depth in `maps/coverage_matrix.md` §F |
 | **FRAMEWORKS** (inside OWN) | every 3rd OWN rep from R10 | Read any external framework through your build (GF-L1), apply one to a new agent (Capstone A), build one for an enterprise estate (Capstone B) | `maps/governance_frameworks_track.md`, `capstones/` · field guide Parts VII–IX (Ch 41–51), App. I |
 | **TECH** (low priority) | ~1 lab every 2 weeks, or a bonus slot | Hands-on bake-offs of the leading tools per component (observability, evals, guardrails, gateways, frameworks, policy, identity, messaging, data, deployment, AgentOps, red-team), all on the same small target agent | `maps/technology_track.md`, labs in `../labs/` · field guide Ch 35–37, 46, App. I |
-| **LANDSCAPE** (reserve budget) | ~1 glance rep a week at most | Product-lifecycle tools around pm-agent: what each does, how it integrates, verdict integrate / complement / compete / ignore | `maps/product_lifecycle_landscape_track.md`; matrix in `Governance Local/_portfolio-strategy/inbox/` · frame: field guide Ch 6, 34, 46 |
+| ~~**LANDSCAPE**~~ (retired, L-32) | — | Product-lifecycle tools around pm-agent: what each does, how it integrates, verdict integrate / complement / compete / ignore | `maps/product_lifecycle_landscape_track.md`; matrix in `Governance Local/_portfolio-strategy/inbox/` · frame: field guide Ch 6, 34, 46 |
 | **SHIP** (L-30) | the weekend slot until its exit criteria are met | Build, deploy and operate the learning agent by hand on GCP (S0–S4, then ML1–ML3); core logic hand-written (SH1) | `ship/PLAN.md` · field guide Ch52, Ch30, Ch34 |
 | **SPEC** (L-31) | Ship supporting reps now; 1 of every 7 after Ship | You write the spec and the checks, a coding agent builds, the checks decide: spec anatomy, shadow specs of real build stages, steering files, checks before code, deltas, tool bake-off, review economics, governing AI-written code, parallel agents | `maps/spec_driven_track.md` (R68–R76) · `spec/MEASURES.md` · field guide Part XI (Ch56) |
 | **PROVE** | monthly | Timed system-design run of the whole design doc on a twist scenario, plus "defend your build" | field guide Part X (Ch 52–55) · Hello Interview framework, Himanshu cases |
@@ -65,7 +65,7 @@ Order inside OWN: **shared core first** (the chassis both repos share — learn 
 | `maps/system_design_track.md` | SD-01…SD-16: end-to-end architecture around the agent, then its lifecycle |
 | `maps/governance_frameworks_track.md` | GF-1…GF-6: AGT, OWASP Agentic, NIST/ISO/EU AI Act, platform-native controls, policy engines — understand → apply → build for an estate |
 | `maps/technology_track.md` | TC-01…TC-18: tools per architecture component and the lab order |
-| `maps/product_lifecycle_landscape_track.md` | LL1–LL10 glance reps + LL-D1…D5 deep dives on the product-lifecycle tool market (LL3 now lives in the SPEC lane as R72) |
+| `maps/_archive/product_lifecycle_landscape_track.md` | Retired (L-32): the LANDSCAPE lane's LL1–LL10 and LL-D1…D5, never used; product-market questions belong to the strategy thread |
 | `maps/spec_driven_track.md` | SPEC-1…SPEC-9 (R68–R76): rules SP1–SP6, exit criteria, measures |
 | `spec/` | `MEASURES.md` (one row per agent-built piece) · `shadow/` (your shadow specs of real build stages, R69) |
 | `ship/PLAN.md` | The Ship lane: rules SH1–SH7, phases S0–S4 and ML1–ML3, exit criteria |

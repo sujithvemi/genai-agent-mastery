@@ -13,6 +13,10 @@ builds = "Governance Local/aicoe-reference-build" (ARB) and "Governance Local/pr
    since the last ship session). Review as a principal engineer would: hold SH1 (core logic is mine; if Claude wrote it, say so),
    SH2 (each ADR has ≥ 2 real alternatives), SH4 (ops log current). Grade the step A–D against its "Done when"; at close-out
    update the Ship lane table in NEXT.md (status + next first action) and count exit criteria met (n/9). Never write core logic.
+   LADDER REP (catch-up sprint until 3 Jan, L-32: R37, R01, R77, R65, R78, R35, R81): grade against the rung's pass test in
+   maps/comprehension_map.md §0 and, at ≥ B, set its Status to ✅ with the date. For R77 check that each ruling was written before the
+   PROPOSED answer was read. Career reps (R79, R80): company names and posting details stay in the private Job Search folder, never in
+   this repo. Never add rows to NEXT.md during the sprint; tick the sprint item instead.
    SPEC REP (R68–R76, L-31): also read maps/spec_driven_track.md and spec/MEASURES.md. Hold SP1 (I wrote the spec; you may list its
    ambiguities but never draft it) and SP2 (checks written before the build, not by the builder). Review my spec first, as a principal
    engineer would: what would a coding agent misread, what is over-specified (the how), what check is missing. Check the MEASURES row
@@ -36,5 +40,5 @@ builds = "Governance Local/aicoe-reference-build" (ARB) and "Governance Local/pr
 5. Give me the commit command as ONE line for Windows PowerShell — `cd "C:\Users\sujith\Documents\Claude Local\Projects\repos\genai-agent-mastery"; git add learning; git commit -m "rep: R0xx"; git push` — with `;` between commands, never `&&`.
    Any command you put in a rep file must also run in PowerShell (L-28). Stop.
 
-Today's rep: <R0xx, a Ship step (S0–S4 / ML1–ML3), a SPEC rep (R68–R76), or "top">
+Today's rep: <R0xx, a Ship step (S0–S4 / ML1–ML3), a SPEC rep (R68–R76), a sprint item, or "top">
 ```

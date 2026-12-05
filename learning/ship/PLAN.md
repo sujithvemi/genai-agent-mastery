@@ -63,3 +63,7 @@ Studying cannot count as "shipped". The closest honest equivalent you can do on 
 ## Added 2026-12-04 (L-31, SPEC lane)
 
 - Rule SH7 above, and SPEC supporting reps in S1, S2 and S4. S0's agent card is your first spec: check it against Ch56 §56.3's nine elements. Nothing else in this plan changed.
+
+## Changed 2026-12-05 (L-32, catch-up sprint)
+
+- S0 only until Sat 3 Jan 2027, at about 1 h a week (agent card and budget alert in week 1, ADRs 1–4 in weeks 2–3); S1 starts in January at 3–4 h a week. Dates slide; the order and the rules do not.

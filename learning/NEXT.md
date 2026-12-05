@@ -2,48 +2,68 @@
 
 ## ▶ When you sit down (2 minutes, no thinking)
 1. Double-click **`genai-agent-mastery/learning.code-workspace`** → VS Code opens the learning folder and both builds side by side.
-2. Below, take the **first unticked rep** in "This weekend" (or the top Ready rep). Open its file in `reps/`.
+2. Below, take the **next unticked item in this week's row** of the catch-up sprint. Open its file in `reps/`.
 3. Write your answers **in that file**, top to bottom. Each rep tells you exactly what to open and run. Its **📖 Read** line names the field guide sections: for a Trace rep, read them *after* Step 0's predictions; for a Defend rep, read them, close the book, then answer cold. Already read them on your phone during the week? Skip straight to the rep.
 4. Finish: one line in `LOG.md`, tick the rep here, then paste this one line into the VS Code terminal (PowerShell): `cd "C:\Users\sujith\Documents\Claude Local\Projects\repos\genai-agent-mastery"; git add learning; git commit -m "rep R0x"; git push`
 5. Optional (5–10 min): new chat in the Governance project → paste `prompts/REP_SESSION.md` → it checks your answers, grades you and does the bookkeeping (including `maps/fieldguide_map.md`).
 Gap since last time? Do 2 overdue cards from `cards/REVIEW.md` first. No catch-up.
 
-## ▶ Ship lane (L-30) — takes the weekend slot until its exit criteria are met
+## ▶ Ship lane (L-30) — by hand; S0 only during the sprint (~1 h a week, L-32); S1 starts in January at 3–4 h a week
 Plan: `ship/PLAN.md` · build: GAM `agents/learning_agent/` · evidence: `agents/learning_agent/docs/OPS_LOG.md` · **SH1: you write the core logic; Claude scaffolds and reviews only.** Every PR ends "I can explain every line of this." **SH7 (L-31):** anything Claude builds here is periphery, built from your written spec with the checks written first — that is the SPEC lane's practice ground.
 
 | Phase | Status | First action | Supporting rep · 📖 |
 |---|---|---|---|
-| **S0** Discovery & design (wk 1) | ▶ now | Write `agents/learning_agent/docs/AGENT_CARD.md`: users, 3 jobs, success criteria with numbers, the one write (`record_attempt`), data classes; then 4 ADRs (interface, retrieval store, state, repo access) with ≥ 2 alternatives each; set a GCP budget + alert | Ch52 §52.2 · Ch34 §34.3 · R05 §1 · Ch56 §56.3 (the agent card is your first spec) |
-| S1 Walking skeleton (wk 2–4) | next | `hello_agent` → `learning_agent` with one read tool (`next_rep`), container, Terraform → Cloud Run, GitHub Actions + WIF | BT01 · R24 · R05 / BT05 · R68, R70 (SPEC) |
+| **S0** Discovery & design (wk 1) | ▶ now (sprint W1–W4: card + budget alert, then ADRs 1–4) | Write `agents/learning_agent/docs/AGENT_CARD.md`: users, 3 jobs, success criteria with numbers, the one write (`record_attempt`), data classes; then 4 ADRs (interface, retrieval store, state, repo access) with ≥ 2 alternatives each; set a GCP budget + alert | Ch52 §52.2 · Ch34 §34.3 · R05 §1 · Ch56 §56.3 (the agent card is your first spec) |
+| S1 Walking skeleton (wk 2–4) | January, after the sprint | `hello_agent` → `learning_agent` with one read tool (`next_rep`), container, Terraform → Cloud Run, GitHub Actions + WIF | BT01 · R24 · R05 / BT05 · R68, R70 (SPEC) |
 | S2 Core logic (wk 5–9) | — | Retrieval per § with citations; `due_cards`, `grade_answer`, `record_attempt` behind your approval | R12 · R21 · R71 (SPEC) |
 | S3 Measure (wk 10–12) | — | ~40-item golden set, eval gate in CI, tracing, cost + latency per run | R22 · R42 · R38 |
 | S4 Operate (wk 13–20) | — | Daily use, weekly 20-min ops review, one gated upgrade, runbook | R18 · R40 · R43 · R73 (SPEC) |
 | ML1–ML3 (wk 13–20) | — | Forecasting on BigQuery public data → pipeline + registry → drift + retrain | R19 · R43 |
 
-## This weekend (Sat 5 – Sun 6 Dec) — ~2.5 hours total, split however you like
-- [ ] **Sat · R01** Trace a refund end to end (40 m) · 📖 Ch16 §16.3–16.8, Ch22 §22.1–22.3
-- [ ] **Sat · R02** Defend Ledger P0 (25 m) · 📖 Ch7 §7.1–7.4, Ch22 §22.1–22.3
-- [ ] **Sun · S0** Ship lane: agent card + 4 ADRs + GCP budget alert (~1.5–2 h) · 📖 Ch52 §52.2, Ch34 §34.3 — first action: write `agents/learning_agent/docs/AGENT_CARD.md`
-Stop wherever the time runs out — one rep is a win. Leftovers simply stay at the top. The 📖 reading (10–20 min each) can happen on the phone before the weekend; the times above are for the rep only.
+## ▶ Catch-up sprint (Sat 5 Dec – Sat 3 Jan, L-32) — this is the queue until 3 Jan
+**Goal:** understand what your builds contain before building further. **ARB to L3, pm-agent to L2** on the comprehension ladder (`maps/comprehension_map.md` §0):
+**L1** explain it in 2 minutes and handle the traps · **L2** trace one request · **L3** defend the top decisions *and* make the open ones yourself · **L4** one small change by hand (after the sprint).
+**Budget:** about 6 h a week, the holiday week included: ladder 3–4 h · Ship S0 ~1 h · career ~45 m. Each week below totals 4.5–5.5 h, so 30–90 minutes are slack for slips. **Frozen until 3 Jan:** no new rows anywhere in this file; the weekly sync lists candidates in its note instead.
+**Method (as always):** predict → consume the 📖 sections → answer in the rep file → close the book and defend → `prompts/REP_SESSION.md` grades A–D. A rung passes only on its pass test at ≥ B.
 
+| Week | ARB | pm-agent | Ship S0 (by hand) | Career | Total |
+|---|---|---|---|---|---|
+| **W1** Sat 5 – Fri 11 Dec | **L1** → R37 (3 h) | — | Agent card + GCP budget alert (1 h 15 m) | Make the learning repo private (GitHub → Settings → Danger Zone) · R79 part 1 (55 m) | ~5 h 10 m |
+| W2 Sat 12 – Fri 18 Dec | **L2** → R01 (2 h) | **L1** reading → R78 (1 h 30 m) | ADRs 1–2 (1 h) | R79 part 2 (45 m) | ~5 h 15 m |
+| W3 Sat 19 – Fri 25 Dec | **L3 decide** → R77, the 5 mandatory decisions (2 h) | **L1** exam → R78 (45 m) | ADRs 3–4 (1 h) | R80 (45 m) | ~4 h 30 m |
+| W4 Sat 26 Dec – Sat 3 Jan | **L3 defend** → R65 (2 h) · ARB L3 exam (45 m: the coach challenges 2 of your rulings and 2 of the 6 decisions cold) | **L2** → R35 (1 h 45 m) | Close S0: re-read the card and ADRs (15 m) | Sat 3 Jan: sprint retro, and switch the research radar back on (30 m) | ~5 h 15 m |
 
-**Ship lane (L-30):** the current Ship step takes the weekend slot; the cycle below pauses except the supporting reps the Ship phase names. Spare time → top Ready rep.
-**Rule:** do the top **Ready** rep. Swap allowed only for a rep tagged with what you're building this week (R2).
-**Cycle:** 3 OWN : 2 SYSTEMS : 1 MODEL, PROVE once a month (alternating system-design drill / Capstone B). **SPEC (L-31):** during the Ship lane, SPEC reps run as Ship supporting reps (R68, R70, R71, R73) or when a build emits a kit (R69); after the Ship lane exits the cycle becomes 3 OWN : 2 SYSTEMS : 1 MODEL : 1 SPEC. From R10 on, every third OWN rep is a Frameworks rep or a Capstone A stage. **After any gap:** 2 most-overdue cards, then the top rep.
+Slips push the row, never the target: if W1 runs over, R78's reading moves to W3 and R80 waits. S1 (agent, container, Terraform) starts in January. **Stretch only after pm-agent L2 passes:** R81.
+
+| Rep | Rung | What | 📖 Read first | Time | Pass test |
+|---|---|---|---|---|---|
+| **R37** | ARB L1 | Rewritten: the GTM Q&A drill as your L1 exam. Say the 2-minute script, then Part A (35 questions) and Part B (10 traps) aloud with the flashcards, covering the answer and the "Don't say" line → `reps/R37_arb_L1_explain_and_traps.md` | ARB branch `claude/gtm-qa-drill`: `docs/review/GTM_QA_DRILL.md` + `_cards.md` · ARB handbook v1 "Understand" 1–6 · Ch54 §54.2, §54.4–54.9 | 3 × 45 m + 45 m exam | A 2-minute recording with no don't-say phrase · Part B 9/10 cold · 15 random Part A rows, 13/15 with the right status and no don't-say |
+| R01 | ARB L2 | Trace a refund from the model's tool call to the evidence log, then `aicoe audit trace <refund_id>` (file exists) | ARB handbook "Architecture" 9 (one governed refund, end to end) · Ch16 §16.3–16.8 · Ch22 §22.1–22.3 | 2 × 60 m | From memory: draw the path with file and function at each hop, say where each hop fails closed, and predict 2 of 3 refusals before running |
+| R78 | pm L1 | pm-agent in 2 minutes, plus a trap list you write yourself (8 traps, each with the line it rests on) → `reps/R78_pm_L1_explain_and_traps.md` | pm-agent handbook Part A "Understand" (all 7 pages, with "What may be said") and Part B "Architecture" at a glance (views, context, containers, risks) · D-PM-R1-224, -226 | 2 × 45 m reading + 45 m exam | A 2-minute recording · the coach asks your 8 traps cold: 7/8 |
+| R77 | ARB L3 decide | GR2 rulings, the 5 mandatory decisions from the options run: (1) the kill-switch mechanism, (2) an assurance band or a score, (3) the "trust score" wording, (4) seeded agents kept out of `governance/agents/`, (5) the two-person release. Write your ruling, one rejected alternative and its cost **before** you read each PROPOSED answer; then compare → an owner rulings sheet for ARB's T1 → `reps/R77_arb_L3_gr2_rulings.md`. The other 11 open questions are optional and wait until after the sprint | ARB branch `claude/gr2-ctrl-options`: `docs/scoping/BL-44_kill-switch_options.md` §1–2, `docs/adr/ADR-draft_trust-score.md` Context and Options, `docs/scoping/GR2_section4_smallest_build.md` (stop at each PROPOSED column) · Ch13 · Ch16 §16.1 · Ch19 §19.9 | 2 × 60 m | 5/5 rulings, each with a reason and a rejected alternative, written before the proposed answer was read; none breaks the claims card; the sheet goes to T1 |
+| R65 | ARB L3 defend | Rewritten: defend 6 decisions that shaped the build, each as problem → alternatives → why this one → what it costs → which test proves it (the gr1.1 audit fold, D79, is one of them) | ARB handbook "Architecture" 19 (the decisions that shaped the system) · Ch54 §54.2, §54.5 | 2 × 60 m | 6/6 at ≥ B, cold |
+| R35 | pm L2 | Run the handbook's 15-minute offline walkthrough by hand (adopt a synthetic repo, read the proposal, drift radar, approve into the recording fake, the gate), then trace one adopt request through the code → `reps/R35_pm_L2_walkthrough_and_adopt_trace.md` | pm-agent handbook Part D "Use it": the offline walkthrough and "Adopt a repo"; Part B "Adopt" and its sequence diagram (build-handbooks, branch `claude/handbook-pm-agent`) · Ch20 §20.5 · Ch36 §36.3 | 45 m walkthrough + 60 m trace | The walkthrough runs end to end on your laptop; from memory, the adopt path reader → fence → extract → ledger → proposal → report and evidence, with file and function at each hop; and why the first approval run held most items |
+| R79 | Career | Role baseline: predict which 3 requirements of a real posting you'd fail today; then a competency map for the four role families (evidence you have · missing · where it closes: lane, rep, Ship exit criterion or CG id). Lives in `Job Search/SKILLS_PROFILE.md`, not this repo | — | 2 × 45 m | Every "missing" row names where it closes; top 5 gaps ranked for Q3 2027 |
+| R80 | Career | Certifications and communities for H1 2027: decide 0–1 certification and 1 community to join quietly, with the trade-offs written down | `resources/REGISTRY.md` §3e | 45 m | The decision, with the options you rejected and why |
+| R81 | pm L3 decide (stretch) | The R1-Q1 owner acceptance: judge the 20-row sample per repo (exit ≥ 80% real product requirements, D-PM-R1-229) after the 2026-12-04 T3 PASS WITH FINDINGS; rule accept, or a second fix round | PM `docs/validation/T3_r1-q1-fix1_2026-12-04.md` (branch `claude/t3-r1-q1-review`) · DECISIONS D-PM-R1-229 | 60 m | A ruling with the numbers for both repos |
+
+**Until 3 Jan (L-32):** the sprint table is the queue; the Ship step gets ~2 h a week. Spare time → the next sprint item, never a backlog rep.
+**Rule (after 3 Jan):** do the top **Ready** rep. Swap allowed only for a rep tagged with what you're building this week (R2).
+**Cycle (suspended until 3 Jan, L-32):** 3 OWN : 2 SYSTEMS : 1 MODEL, PROVE once a month (alternating system-design drill / Capstone B). **SPEC (L-31):** during the Ship lane, SPEC reps run as Ship supporting reps (R68, R70, R71, R73) or when a build emits a kit (R69); after the Ship lane exits the cycle becomes 3 OWN : 2 SYSTEMS : 1 MODEL : 1 SPEC. From R10 on, every third OWN rep is a Frameworks rep or a Capstone A stage. **After any gap:** 2 most-overdue cards, then the top rep.
 **Reading (L-23):** the *Architect's Field Guide* (`fieldguide/index.html`, PDF `fieldguide/field-guide.pdf`) is the consume step for every rep; the 📖 column says which sections. Reading alone never counts (R1). Progress per chapter: `maps/fieldguide_map.md`.
 
-## Ready (rep files exist)
+## Ready after the sprint (frozen until 3 Jan; rep files exist)
 
 | Rep | Lane | What | 📖 Read first | Time |
 |---|---|---|---|---|
-| **R01** | OWN · Trace | A refund from the model's tool call to the evidence log (ARB) → `reps/R01_trace_golden_path.md` | Ch16 §16.3–16.8 · Ch22 §22.1–22.3 | 30–40 m |
+| **R01** | OWN · Trace | **→ sprint W2 (ARB L2).** A refund from the model's tool call to the evidence log (ARB) → `reps/R01_trace_golden_path.md` | Ch16 §16.3–16.8 · Ch22 §22.1–22.3 | 30–40 m |
 | **R02** | OWN · Defend | Ledger P0 — seams, do-nothing chokepoint, evidence → `reps/R02_defend_ledger_P0.md` | Ch7 §7.1–7.4 · Ch22 §22.1–22.3 | 25 m |
 | **R03** | OWN · Defend | Ledger P1 — instruction ≠ control → `reps/R03_defend_ledger_P1.md` | Ch16 §16.1 · Ch11 §11.1–11.3 | 25 m |
 | R04 | OWN · Trace+Defend | Why CRITICAL vs MEDIUM — tiering, gate, Ledger P2 → `reps/R04_trace_tiering_gate.md` | Ch13 · Ch14 §14.1–14.2 · Ch15 §15.3–15.5 | 40 m |
 | R05 | SYSTEMS | SD-01 + SD-02: request path and the run API → `reps/R05_sys_request_path_api.md` | Ch25 §25.1–25.6 | 40 m |
 | R25 | OWN · Frameworks | GF-1: Microsoft's Agent Governance Toolkit through your build → `reps/R25_gf1_agt_through_your_build.md` | Ch47 §47.2–47.6 (§47.7 only after your own table) | 40 m |
 
-## Backlog (rep file generated when it reaches Ready)
+## Backlog (frozen until 3 Jan, L-32: no new rows; rep file generated when it reaches Ready)
 
 | Rep | Lane | What | Anchor | 📖 Read first |
 |---|---|---|---|---|
@@ -75,9 +95,9 @@ Stop wherever the time runs out — one rep is a win. Leftovers simply stay at t
 | R32 | OWN · Trace | A classifier that can only over-block + the typed answer: `make demo-content-safety` and `make demo-groundedness` (no make: `uv run python -m aicoe.cli demo content-safety` / `... demo groundedness`), then read the composition | ARB `enforcement/classifier_gate.py`, `enforcement/answer_contract.py` | Ch20 §20.6 · Ch2 §2.6–2.7 |
 | R33 | OWN · Trace | Why PM stopped detecting injection: frozen structural guard (56% held-out) → containment by construction (typed effects, Rego eligibility, provenance lanes) | PM `artifacts/adr/ADR-0005-containment-by-construction.md`, `agents/guardrails/structural.py` | Ch20 §20.2, §20.7 |
 | R34 | OWN · Trace | Governed durable memory: scope, PII set (Luhn/mod-97), MAC verify key, hint mode when no key | PM `platform/memory/governed.py`, `pii.py`, `platform/crypto/memory_mac.py` | Ch3 §3.4 · Ch21 §21.3 |
-| R35 | OWN · Trace | PM's first product workflow, "adopt a repo" (read-only): `make eval-adopt` (no make: `uv run python -m pm_agent.evals --adopt`), then `uv run pm-agent adopt <a repo> --project DEMO --dry-run --out <dir outside it>`; why every adopted-repo line is free-text lane, whatever container it sits in (D-PM-R1-30) | PM `workflows/adopt/run.py`, `extract.py`, `actions/sanitiser.py` | Ch20 §20.5 · Ch36 §36.3 |
+| R35 | OWN · Trace | **→ sprint W4 (pm-agent L2), rebased on the handbook's offline walkthrough; the commands below are superseded by the sprint row.** PM's first product workflow, "adopt a repo" (read-only): `make eval-adopt` (no make: `uv run python -m pm_agent.evals --adopt`), then `uv run pm-agent adopt <a repo> --project DEMO --dry-run --out <dir outside it>`; why every adopted-repo line is free-text lane, whatever container it sits in (D-PM-R1-30) | PM `workflows/adopt/run.py`, `extract.py`, `actions/sanitiser.py` | Ch20 §20.5 · Ch36 §36.3 |
 | R36 | OWN · Trace | R1 seam freeze: a typed action → Rego eligibility (bounded, fail closed) → one signed grant over a batch manifest; then skim the ledger kinds and the executor contract (ADR-0007/0008) | PM `actions/union.py`, `actions/batch.py`, `platform/policy/eligibility.py`, `platform/bounded.py`, `platform/executors/contract.py` | Ch17 §17.7 · Ch19 §19.5 |
-| R37 | OWN · Defend | GR1 owner self-test: answer the 15 questions aloud, then check them against the claims card; run `make demo-portability` (no make: `uv run python -m aicoe.cli demo portability`) and say Q11's always-add sentence | ARB `docs/showcase/SELF_TEST.md`, `CLAIMS_CARD.md`, `CLIENT_QA.md` | Ch54 §54.2, §54.4–54.9 |
+| R37 | OWN · Defend | **→ sprint W1 (ARB L1), rewritten on the GTM Q&A drill.** The drill supersedes `SELF_TEST.md`, whose answer 7 credits the signatures with detection (the card says chain + anchors) | ARB `docs/review/GTM_QA_DRILL.md` (branch `claude/gtm-qa-drill`), `CLAIMS_CARD.md` | Ch54 §54.2, §54.4–54.9 |
 | R38 | SYSTEMS | SD-11 Capacity & cost: back-of-envelope for pm-agent (runs/s, tokens/run, cost/run, quotas as the real bottleneck), budgets and showback per tenant → design §11 | ARB `enforcement/model_budget.py`, PM `platform/budget` | Ch33 §33.1–33.5 · Ch10 §10.8 |
 | R39 | SYSTEMS | SD-12 Multi-region, DR & residency: RPO/RTO for runs, checkpoints and evidence; what fails over and what must not → design §12 | — (🟥, on paper) | Ch33 §33.7–33.8 · Ch21 §21.6 |
 | R40 | SYSTEMS | SD-13 Agent lifecycle & release: what *a version of pm-agent* is (code + prompts + model + tools + policy), registry, promotion, progressive delivery, what cannot roll back → design §13 | ARB `governance/config_digest.py`, `signoff.py`; PM `evals/baseline.py` | Ch34 §34.2, §34.6–34.7 · Ch38 |
@@ -105,74 +125,24 @@ Stop wherever the time runs out — one rep is a win. Leftovers simply stay at t
 | R62 | OWN · Trace | PM's first read-only radars (S6): drift over six rule shapes, hygiene, cited status, risk — every line cites a resolving id, sprints render by id, planted steers never reach the structured lane, and only `missing_link` may propose an effect (exactly one target). Run `make eval-s6` (no make: `uv run python -m pm_agent.evals --s6`) and read one golden against `evals/golden/s6_rubric.md` (D-PM-R1-111, -152, -157, -174) | PM `workflows/radar/{drift,status,risk,propose}.py`, `evals/s6.py` | Ch20 §20.5, §20.7 · Ch23 §23.2–23.4 |
 | R63 | OWN · Defend | Why dedupe has to fail safe: comment canonical form (our Markdown vs Jira's ADF read-back), near-match → HOLD, a HOLD stops the batch, and no live comment until fix2 is CLOSED plus a signed step-0 probe — enforced in code; fix2 did not pass (CONDITIONAL PASS counts as not-PASS, D-PM-R1-182): say why the -181 fallback beats a fix3 — a comment is skipped only on an exact signed-log entry, any loose read-back match HOLDs, the read-back hash skips nothing (D-PM-R1-183) — and what it costs after lost local state (D-PM-R1-143, -149, -166..172, -180..183) — **update 2026-11-24:** fix2 of S5-prep also FAILED and `comment` is now **ineligible live for all of R1** (de-scoped to R2, D-PM-R1-222, -224); defend the fallback as the offline design R2 inherits | PM `platform/jira/comment_canon.py`, `comment_gate.py`; DECISIONS D-PM-R1-149..181 | Ch36 §36.4, §36.10 · Ch19 §19.9 · Ch26 §26.3 |
 | R64 | OWN · Trace | Approve what is sent + the read-only step 0: a comment body is profiled at proposal time, the approver sees that body, the grant binds its SHA-256, the executor sends exactly those bytes or refuses (D-PM-R1-184, -201); opt-in follows the lane — a requester-confirmed comment needs no per-item opt-in (-215 amends -202). **Step 0 changed 2026-11-24:** it no longer posts a probe; it checks bot id, deployment key and tool pins, reads one comment's shape and writes a signed step-0 facts record (-223). In the PM folder run `uv run pytest tests/r1/test_r1_s5prep_send.py tests/r1/test_r1_s5ready_step0.py -q` and say why a probe post was dropped (D-PM-R1-184, -192, -215, -223) | PM `actions/step0.py`, `actions/approval.py`, `platform/jira/mcp_write.py` | Ch19 §19.4–19.5 · Ch36 §36.4 |
-| R65 | OWN · Defend | The gr1.1 overclaim audit fold (ARB, PROPOSED, not ruled): pick 5 of the 14 objections, say each claim before and after and the evidence that decides it (e.g. "OPA" → Rego on an embedded runtime, D17; detection by chain + anchors, not signatures; real-time oversight is a recorded flag), then rule accept / drop as the owner; say why "tagged `gr1.1`; not delivered to GTM until D79". Read with `git -C "C:\Users\sujith\Documents\Claude Local\Projects\Governance Local\aicoe-reference-build" diff main..t1/gr1.1-audit-fold -- docs/showcase` | ARB `DECISIONS.md` (PROPOSED 2026-11-20 entry), `docs/showcase/CLAIMS_CARD.md`, branch `t1/gr1.1-audit-fold` | Ch54 §54.2, §54.5, §54.9 · Ch19 §19.9 |
+| R65 | OWN · Defend | **→ sprint W4 (ARB L3 defend), rewritten.** The audit fold is now ruled (D79): defend it as one of 6 decisions that shaped the build, each as problem → alternatives → why this one → cost → the test that proves it | ARB handbook "Architecture" 19, `DECISIONS.md` (D61, D63, D73, D79, D80 and one you choose), `docs/showcase/CLAIMS_CARD.md` | Ch54 §54.2, §54.5, §54.9 · Ch19 §19.9 |
 | R66 | OWN · Trace | The one live door (R1-S5-ready): `pm-agent execute-chunk` → `actions/live_execute.py:execute_chunk`, the only registered live `BatchSession` site; list its pre-call refusals (signed series index, group opt-in over every item hash, ≤ 25 creates, deployment key, step-0 facts record for site + bot + pins, owner-Jira egress allowlist, no `comment`) and the four comment locks in `live_scope.py`. In the PM folder run `uv run pytest tests/r1/test_r1_s5ready_live_execute.py tests/r1/test_r1_s5ready_comment_locks.py -q`; say what a crash between two creates leaves behind and why nothing is created twice (D-PM-R1-223..225) | PM `actions/live_execute.py`, `actions/live_scope.py`, `cli.py` | Ch16 §16.3–16.4 · Ch19 §19.5 · Ch26 §26.4–26.6 |
 | R67 | OWN · Defend | Knowing when to stop: five failed re-gates on live comment write → de-scoped to R2 instead of a fix3. Explain CHARTER 12 counted **per capability** (a renamed stage inherits the count; at 2, write the de-scope option and its cost), why 10 of 26 mutants surviving the static guard ended the round, and say residual R-1 in one sentence a client would accept ("the guard misses `import … as`; R1 relies on one registered live surface + review; runtime check in R2"). Read PM `DECISIONS.md` D-PM-R1-222..227 | PM `DECISIONS.md` (R1-S5-prep-fix2 FAIL section), `CHARTER.md` rule 12 | Ch24 §24.3–24.4 · Ch7 §7.7–7.8 · Ch34 §34.7 |
 
-## SPEC lane (L-31) — you write the spec, a coding agent builds, your checks decide
-Track: `maps/spec_driven_track.md` (rules SP1–SP6, exit criteria) · log every piece in `spec/MEASURES.md` · consume: Ch56. Never in the build repos; never Ship core (SH1).
+## SPEC lane (L-31) — paused until 3 Jan (L-32)
+Resumes with Ship S1 at full speed: R68 (spec kata) first, then R70. Reps R68–R76, rules and exit criteria: `maps/spec_driven_track.md`.
 
-| Rep | Module | What | When | 📖 Read first |
-|---|---|---|---|---|
-| **R68** | SPEC-1 · Write | Spec kata: spec a `NEXT.md` linter (nine elements, EARS, scenarios, a frozen contract), write its tests first, Claude Code builds it in plan mode → `reps/R68_spec_kata.md` | Ship S1 | Ch56 §56.3–56.4 |
-| R69 | SPEC-2 · Shadow | Before reading the next phase kit (pm-agent R2 or ARB's next stage): your own objective, non-goals, contracts to freeze, acceptance checklist in `spec/shadow/`; then the diff against T1's kit | when a build emits a kit | Ch56 §56.5 · Ch34 §34.4, §34.9 |
-| R70 | SPEC-3 · Steering | One-page `AGENTS.md` for GAM (each rule with its reason); a fresh session explains it back; one deliberate violation; the top rule also as a hook or CI check | Ship S1 | Ch56 §56.6 · Ch16 §16.1 |
-| R71 | SPEC-4 · Executable | EARS → pytest scenarios + one Hypothesis property + one falsifier before the build (`uv add --dev hypothesis`); `mutmut` on the result | Ship S2 | Ch56 §56.7 · Ch24 §24.3–24.5 |
-| R72 | SPEC-5 · Tools | Bake-off (absorbs LL3): one small feature through Spec Kit, OpenSpec and Kiro, plan mode as baseline, 3 h timebox, GAM `labs/spec_bakeoff/`; verdict | after R68, R71 | Ch56 §56.9–56.10 |
-| R73 | SPEC-6 · Delta | Change R68's tool by a spec delta (ADDED / MODIFIED / REMOVED), requirement ids in test names, archive, no drift | Ship S4 | Ch56 §56.8 |
-| R74 | SPEC-7 · Defend | Review economics of pm-agent R1: classify every fix round by root cause (spec gap · ambiguity · agent ignored spec · verification gap); kit words vs files changed; what you would cut from `R1_kit.md` | any slot | Ch56 §56.5, §56.10 |
-| R75 | SPEC-8 · Defend | Governing AI-written code in GAM: provenance, review depth by path, dependencies, protected paths, permissions; compare ARB `AGENTS.md` and PM `CLAUDE.md` | after R70 | Ch56 §56.12 · Ch34 §34.9 |
-| R76 | SPEC-9 · Scale | Two tasks from one spec in two git worktrees, two agent sessions, disjoint files, one integration gate | after Ship S2 | Ch56 §56.11 |
+## Build-tool labs — parked until 3 Jan (L-32)
+BT01 (toolchain) returns as Ship S1's support. BT01–BT16: `maps/technology_track.md` Part A.
 
-## Build-tool labs (OWN · Rebuild — every third OWN rep can be one)
-Hands-on with each tool Claude Code used in your builds: build a minimal version yourself, then diff against the build. Full list BT01–BT16 in `maps/technology_track.md` Part A.
+## LANDSCAPE lane — retired (L-32)
+Never used (LL1 was not started). Product-market questions for pm-agent belong to the strategy thread. LL3 already lives in the SPEC lane as R72. Archived: `maps/_archive/product_lifecycle_landscape_track.md`.
 
-| Lab | What | File | 📖 Read |
-|---|---|---|---|
-| **BT01** | The toolchain both builds use: uv, ruff, mypy strict, pytest, pre-commit, Make | `reps/BT01_toolchain.md` | Ch7 §7.1, §7.7–7.9 |
-| BT02 | Pydantic v2, pydantic-settings, jsonschema, YAML manifests | generated when reached | Ch2 §2.5–2.6 |
-| BT03 | Google ADK agent on your local model via LiteLLM | generated when reached | Ch1 §1.2–1.3 · Ch35 §35.6 |
-| BT05 | FastAPI run API with 202 + SSE events (pairs with R05) | generated when reached | Ch25 §25.2–25.5 |
+## TECH lane — parked until Ship S3 (L-32)
+No lab was started. T01–T04 and T20–T23 stay listed in `maps/technology_track.md`; they come back when the Ship agent has traces, evals and prompts worth comparing tools on.
 
-## LANDSCAPE lane (reserve budget, outside the cycle — product-lifecycle tools for pm-agent; about one glance rep a week at most)
-
-| Rep | What | File | 📖 Read |
-|---|---|---|---|
-| **LL1** | In-tool PM agents: Rovo, Linear, Notion (+ skim Asana, monday, ClickUp) | `reps/LL1_in_tool_pm_agents.md` | Ch6 §6.5–6.6 · Ch44 §44.4 |
-| LL2 | Upstream product tools: Productboard Spark, ChatPRD | generated when reached | Ch34 §34.3 |
-| LL3 | Spec-driven development tools — **now practised in the SPEC lane as R72** (bake-off); no separate glance rep | see R72 | Ch56 §56.9 |
-| LL4–LL9 | Executors, protocols (MCP/ACP/A2A), decision models (Jev), design (Figma MCP), traceability prior art, release tools | see `maps/product_lifecycle_landscape_track.md` | Ch6 · Ch5 · Ch46 |
-| LL10 | Open-source agent harnesses: DeepSeek Harness, OpenHands, Goose, opencode, Cline, Hermes + the harness-anatomy paper | see track | Ch1 · Ch46 §46.3 |
-
-## TECH lane (low priority — market tools you haven't used; one lab about every 2 weeks, or a bonus slot)
-
-| Lab | What | File | 📖 Read |
-|---|---|---|---|
-| **T01** | Observability bake-off 1: one OpenTelemetry instrumentation → Langfuse + Arize Phoenix | `reps/T01_tech_observability_bakeoff.md` | Ch31 §31.3, §31.9 · Ch46 §46.2 |
-| T02 | Observability bake-off 2: LangSmith + Datadog LLM Observability; finish the comparison | generated when reached | Ch31 §31.9 · App. I |
-| T03 | Evals bake-off: DeepEval vs Ragas vs Vertex Gen AI Eval | generated when reached | Ch39 §39.3, §39.11 · Ch23 |
-| T04 | Guardrails bake-off: Model Armor vs NeMo Guardrails vs Llama Guard (+ Presidio for PII) | generated when reached | Ch20 §20.3, §20.6 |
-| T20 | Prompt management: one prompt kept three ways — in the repo, in Langfuse prompt management (self-hosted, reuse T01's Langfuse) and in PromptHub (free plan [Verify limits]); labels per environment, rollback, and how each stays inside the sign-off digest (pairs with R52) | generated when reached | Ch34 §34.6 · Ch38 §38.3–38.4 |
-| T21 | promptfoo: assertions and red-team cases on the target agent's prompts, run in CI as a regression gate; compare with DeepEval from T03. OpenAI acquired Promptfoo (announced 9 Mar 2026) and says it stays open source — check the licence when you start [Verify] | generated when reached | Ch23 §23.2–23.4 · Ch24 §24.6 |
-| T22 | DSPy + GEPA: optimise one prompt of the target (tool selection or a classifier) against a metric with a held-out split; compare GEPA with a simpler DSPy optimiser; record what changed and send the result through the gate as a candidate change (pairs with R42, R52) | generated when reached | Ch39 §39.8, §39.4 · Ch38 §38.8 |
-| T23 | Caching: provider prompt caching vs a gateway semantic cache on the target — hit rate, latency, cost, and the tenant-isolation rule you would enforce (pairs with R53) | generated when reached | Ch9 §9.6 · Ch10 §10.6 · Ch25 §25.7 |
-
-Full map of 17 components and the lab order: `maps/technology_track.md`. Build-vs-buy method for any of them: Ch46 §46.5.
-
-## Fanout warm-ups (optional, about 10 minutes before the paired rep)
-Interactive labs at fanout.sh/labs (most run in the browser). A warm-up is never a rep and never counts on its own (R1). Verdicts and streams: `resources/REGISTRY.md` §3c.
-
-| Fanout lab | Before |
-|---|---|
-| Tokenizer and Context · Sampling Playground | R07 (attention), R48 (model choice) |
-| Inference Memory and KV Cache | R13 (KV cache, batching), R53 (caching) |
-| Latency Numbers · Fanout Scale | R38 (capacity and cost), R54 (inference metrics) |
-| Model Router and Pareto Explorer | R48 (model choice), R38 |
-| Timeout Architect | R18 (reliability) |
-| Eval Confidence | R22 (observability and SLOs), R42 (evaluation loop), T03 |
-| How AI remembers · Memory workbench | R34 (governed memory), R12 (state) |
-| RAG Chunking and Retrieval · PDF-to-RAG Readiness Scan | any retrieval rep (Ch4); none queued yet |
-| Agent Control Room | R21 (HITL) — check what it covers first |
+## Fanout warm-ups — parked until 3 Jan (L-32)
+The pairing table stays in `resources/REGISTRY.md` §3c.
 
 SYSTEMS modules SD-11…SD-16 are in the backlog as R38–R43 (SD-13…SD-16 cover the agent lifecycle, added 2026-10-30, L-24). The weekly sync also inserts reps for whatever the builds shipped that week, each with its 📖 chapter.
 

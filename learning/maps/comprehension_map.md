@@ -10,7 +10,22 @@
 | **M** | can **Modify** it safely (know what breaks, which tests guard it) | describe a change + the tests that would catch a mistake |
 | **R** | can **Rebuild** a minimal version by hand | did a Rebuild rep |
 
-Target by 2026-12-13: shared core all **E**, chokepoint + evidence chain + tiering at **M**, one **R**.
+Target (L-32): the ladder in §0 below. The earlier "by 2026-12-13" target (shared core all **E**) was never started and is withdrawn.
+
+## 0. Comprehension ladder — catch-up sprint, Sat 5 Dec – Sat 3 Jan (L-32)
+
+**Targets by 3 Jan: ARB L3 · pm-agent L2.** A rung passes only on its pass test, graded ≥ B in a `prompts/REP_SESSION.md` session, which also sets the status here. The module ratings below (E / M / R) keep moving as the reps touch them.
+
+| Build | Rung | Means | Pass test | Rep · week | Status | Passed on |
+|---|---|---|---|---|---|---|
+| ARB | L1 | Explain it in 2 minutes and handle the traps | 2-minute recording with no "don't say" phrase · GTM drill traps 9/10 cold · 15 random drill questions 13/15 with the right status | R37 · W1 | ⬜ | |
+| ARB | L2 | Trace one request | A refund from tool call to evidence, from memory: file and function at each hop, where each hop fails closed; 2 of 3 refusals predicted before running | R01 · W2 | ⬜ | |
+| ARB | L3 | Defend the top decisions and make the open ones | R77: the 5 mandatory GR2 rulings, each written before the proposed answer was read, with a rejected alternative · R65: 6 decisions defended cold · exam: the coach challenges 2 rulings and 2 decisions | R77 · W3 · R65 · W4 | ⬜ | |
+| ARB | L4 | One small change by hand | after the sprint | — | — | |
+| pm-agent | L1 | Explain it in 2 minutes and handle the traps | 2-minute recording · your own 8 traps asked cold, 7/8 | R78 · W2–W3 | ⬜ | |
+| pm-agent | L2 | Trace one request | The handbook's offline walkthrough run by hand end to end · the adopt path from memory, file and function at each hop · why the first approval run held most items | R35 · W4 | ⬜ | |
+| pm-agent | L3 | Defend the top decisions and make the open ones | stretch: the R1-Q1 ruling, only after L2 passes | R81 | — | |
+| pm-agent | L4 | One small change by hand | after the sprint | — | — | |
 
 ## 1. Shared core — learn once, applies to both (ARB `src/aicoe/` · PM `src/pm_agent/`)
 
