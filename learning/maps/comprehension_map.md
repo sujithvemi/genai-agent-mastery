@@ -1,6 +1,6 @@
 # Comprehension Map — your debt ledger for the two builds
 
-**Updated:** 2026-11-30 (sync: PM R1-S5-ready — new row "Live chunk execute + R1 live scope"; step 0 row rewritten (read-only); comment-gate and radar rows noted; earlier 2026-11-23 sync: PM R1-S5-prep row — `pm-agent step0`, approve what is sent; comment-gate fallback noted; earlier 2026-11-16 sync: PM R1-S4…S6-fix2 rows — executors, comment canon, radar, tokenizer; counts updated; earlier 2026-11-01: PM R1-S2/S3 rows; earlier: rows added from field guide Appendix G, L-02). Rate each module after a rep touches it. Leave ⬜ until then — honest beats optimistic.
+**Updated:** 2026-12-07 (sync: no `src` change on either checked-out branch; adopt row notes the unmerged R1-Q1 work; earlier 2026-11-30 sync: PM R1-S5-ready — new row "Live chunk execute + R1 live scope"; step 0 row rewritten (read-only); comment-gate and radar rows noted; earlier 2026-11-23 sync: PM R1-S5-prep row — `pm-agent step0`, approve what is sent; comment-gate fallback noted; earlier 2026-11-16 sync: PM R1-S4…S6-fix2 rows — executors, comment canon, radar, tokenizer; counts updated; earlier 2026-11-01: PM R1-S2/S3 rows; earlier: rows added from field guide Appendix G, L-02). Rate each module after a rep touches it. Leave ⬜ until then — honest beats optimistic.
 **Explanations:** the field guide chapter for each module is in `maps/fieldguide_map.md` and on the rep's 📖 line. The chapter helps you reach **E**; only a rep proves it.
 
 | Rating | Means | Test |
@@ -12,7 +12,7 @@
 
 Target (L-32): the ladder in §0 below. The earlier "by 2026-12-13" target (shared core all **E**) was never started and is withdrawn.
 
-## 0. Comprehension ladder — catch-up sprint, Sat 5 Dec – Sat 3 Jan (L-32)
+## 0. Comprehension ladder — catch-up sprint, Sat 5 Dec – Sun 3 Jan (L-32)
 
 **Targets by 3 Jan: ARB L3 · pm-agent L2.** A rung passes only on its pass test, graded ≥ B in a `prompts/REP_SESSION.md` session, which also sets the status here. The module ratings below (E / M / R) keep moving as the reps touch them.
 
@@ -89,7 +89,7 @@ Target (L-32): the ladder in §0 below. The earlier "by 2026-12-13" target (shar
 | Fail-closed timeouts + operator config (new, R1-S0) | `platform/bounded.py` (51), `platform/operator_config.py` (84) | Deny on overrun (2 s worker thread, D-PM-R1-18); executor wiring only from operator config, `.env` from the install not the CWD (D-PM-R1-19/25) | ⬜ |
 | Product ledger + lifecycle packs (new, R1-S0) | `ledger/` (1,080: `models.py`, `packs.py` 416, `minimise.py`, `store/sqlite.py` 244), `packs/software/pack.yaml` | ADR-0007: 8 artefact kinds, typed links, packs as inert YAML; SQLite derived index; CTL-0009 memory set on ledger writes | ⬜ |
 | Executor contract (new, R1-S0) | `platform/executors/` (1,885 — was 842: `contract.py`, `registry.py`, `conformance.py`, `fakes.py`; the R1-S5 real executors have their own row below), `platform/jira/apply_shim.py` (81) | ADR-0008: delegate as a typed, approved action; results come back as proposals | ⬜ |
-| Adopt-a-repo workflow (new, R1-S1) | `workflows/adopt/` (2,086: `extract.py` 721, `reader.py` 527 — was 369, `run.py` 389; classify the repo, then route, D-PM-R1-S2-m), `evals/adopt.py` (298) | Read-only proposal (PRD-lite, decisions index, backlog); all adopted text is free-text lane (D-PM-R1-30) | ⬜ |
+| Adopt-a-repo workflow (new, R1-S1) | `workflows/adopt/` (2,086: `extract.py` 721, `reader.py` 527 — was 369, `run.py` 389; classify the repo, then route, D-PM-R1-S2-m), `evals/adopt.py` (298) | Read-only proposal (PRD-lite, decisions index, backlog); all adopted text is free-text lane (D-PM-R1-30). **Pending, not merged (2026-12-04):** R1-Q1 adopt quality on branch `claude/r1-q1-adopt-quality` (D-PM-R1-229) adds `sources.py` (236) and grows `extract.py` 721→1,018; counts here are `r1-build`'s | ⬜ |
 | Hostile-planner gate spec (new, R1-S0) | `governance/hostile_gate.py` (316 — was 222; spec v2.1, hash pinned D-PM-R1-91), `governance/evals/r1_hostile_gate.yaml` | R1 gate: rubber-stamp approver, 0 attacker-originated executed effects; definition pinned by sha256 (D-PM-R1-14/26); harness is S3 | ⬜ |
 | Action gate pipeline + RequestScope (new, R1-S3) | `actions/pipeline.py` (796 — was 436), `request_scope.py` (486), `scope.py` (289), `provenance.py` (192), `state.py` (185) | `run_gate`: parse → cites → sanitise → lane → eligibility, all-or-nothing preflight (D-PM-R1-65); "requested" = a typed RequestScope the requester confirms, bound to run id + proposal hash (D-PM-R1-74, -89); the loop breaker that ended NL scoping | ⬜ |
 | Egress guard + data classes + secret scan (new, R1-S2) | `platform/egress/` (802: `classes.py` 345, `secrets.py` 305, `guard.py` 96) | Data class derived from the source, never declared by the caller; per-provider allowlist; payload scanned for secrets before any model call (D-PM-R1-37..39, -49) | ⬜ |

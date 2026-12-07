@@ -1,6 +1,6 @@
 # Coverage Matrix — what you need × where you learn it
 
-**Updated:** 2026-11-30 (sync: PM R1-S5-ready — HITL and idempotency cells; earlier 2026-11-23 sync: PM R1-S5-prep — comment dedupe fallback, approve what is sent; earlier 2026-11-16 sync: PM R1-S4…S6 executors, idempotency, MCP pinning, CI; ARB GR1 standards recount; earlier 2026-11-01: PM R1-S2/S3 cells; earlier: field guide added as the consume source; sections D3–D4 added). **Goal it serves:** build, govern and defend production enterprise agent systems on GCP (principal-architect level).
+**Updated:** 2026-12-07 (sync: CI/CD cell, ARB BL-42 on a branch; earlier 2026-11-30 sync: PM R1-S5-ready — HITL and idempotency cells; earlier 2026-11-23 sync: PM R1-S5-prep — comment dedupe fallback, approve what is sent; earlier 2026-11-16 sync: PM R1-S4…S6 executors, idempotency, MCP pinning, CI; ARB GR1 standards recount; earlier 2026-11-01: PM R1-S2/S3 cells; earlier: field guide added as the consume source; sections D3–D4 added). **Goal it serves:** build, govern and defend production enterprise agent systems on GCP (principal-architect level).
 **Read this as:** for each topic, your *own code* is the primary teacher (OWN). The **field guide** (**FG**, `fieldguide/`) is the consume step that explains it through that code. External resources only add depth (GROUND) or test you under interview pressure (PROVE).
 
 Codes — **ARB** = aicoe-reference-build · **PM** = project_management_building_agent · **GAM** = genai-agent-mastery (your hand-written repo)
@@ -47,7 +47,7 @@ Status — 🟩 in your code (learn by tracing) · 🟨 partly in code · 🟥 n
 |---|---|---|---|
 | Ports & adapters (Protocol seams, fakes, import firewall) | `platform/types.py` + every `platform/*/fakes.py`; tests | FG Ch7 · Ledger P0 | 🟩 |
 | GCP live bindings: Vertex, Cloud KMS, Firestore, GCS anchor, Model Armor | ARB E4 (`infra/gcp/`, `platform/{model,anchor,state,screening}`, `platform/signing_kms.py`, `platform/classifier/model_armor.py`) | FG Ch41 §41.9 · GCP docs on demand | 🟩 (built by Claude Code — trace it) |
-| IaC, CI/CD, Workload Identity Federation | **GAM** (your hand-built M0) + ARB `.github/workflows/ci.yml` (GR1: `setup-chrome` pinned by commit SHA, other actions deferred to GR2 BL-42, D77) + PM targeted `windows-latest` job (D-PM-R1-138) | FG Ch30 · CI/CD playlist | 🟨 — M1 is the open rebuild |
+| IaC, CI/CD, Workload Identity Federation | **GAM** (your hand-built M0) + ARB `.github/workflows/ci.yml` (GR1: `setup-chrome` pinned by commit SHA, other actions deferred to GR2 BL-42, D77; all three pinned + Dependabot on branch `claude/gr2-hygiene` 2026-12-04, not merged) + PM targeted `windows-latest` job (D-PM-R1-138) | FG Ch30 · CI/CD playlist | 🟨 — M1 is the open rebuild |
 | Containers, local stack | ARB `Dockerfile`, `docker-compose.yml` | FG Ch30, Ch37 · AIEFS Ph0 Docker | 🟩 |
 | HTTP API service | PM `api/` (FastAPI) | FG Ch25 · Backend first principles; Postman API design | 🟩 |
 

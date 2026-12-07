@@ -66,4 +66,4 @@ Studying cannot count as "shipped". The closest honest equivalent you can do on 
 
 ## Changed 2026-12-05 (L-32, catch-up sprint)
 
-- S0 only until Sat 3 Jan 2027, at about 1 h a week (agent card and budget alert in week 1, ADRs 1–4 in weeks 2–3); S1 starts in January at 3–4 h a week. Dates slide; the order and the rules do not.
+- S0 only until Sun 3 Jan 2027, at about 1 h a week (agent card and budget alert in week 1, ADRs 1–4 in weeks 2–3); S1 starts in January at 3–4 h a week. Dates slide; the order and the rules do not.

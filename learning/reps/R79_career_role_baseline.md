@@ -15,15 +15,17 @@
 
 ## Part 2 (W2, 45 min) — the competency map
 **Step 1 (15 min):** before opening the hint, write your own list of 8–10 competencies the four role families share or differ on.
-<details><summary>Hint: a seed list to compare against (open only after Step 1)</summary>
+<details><summary>Hint: the trajectory map's six areas (open only after Step 1)</summary>
 
-GenAI and agent architecture · agent governance and controls · system design and distributed systems · cloud production delivery (GCP) · MLOps / LLMOps and evaluation · security · programme delivery (planning, dependencies, risk, delivery metrics) · stakeholder and executive communication · commercial and pre-sales (estimates, proposals, workshops) · people leadership and hiring
+**Architecture** (decisions, alternatives, build or buy) · **System design** (scale, data, reliability, cost, cloud production delivery) · **GenAI & agents** (production agents, evals, MLOps / LLMOps, model choice) · **Governance & security** · **Delivery & project management** (planning, dependencies, risk, delivery metrics) · **Leadership & communication** (stakeholders and executives, commercial and pre-sales, people and hiring)
 </details>
 
-**Step 2 (25 min):** in `SKILLS_PROFILE.md`, add `## Competency map (L-32)` with one row per competency:
+**Step 2 (25 min):** in `SKILLS_PROFILE.md`, add `## Competency map (L-32)`. Use the map's six areas as rows (add a row if your own list found something they miss), so the levels line up one to one:
 
-| Competency | Matters most for (role families) | Evidence you have | Missing | Closes by |
-|---|---|---|---|---|
+| Area | Level today | Evidence for that level | Matters most for (role families) | Missing | Closes by |
+|---|---|---|---|---|---|
+
+**Level today** uses the trajectory map's scale: 1 Aware · 2 With reference · 3 Fluent · 4 Teach and defend, halves allowed. From the 3 Jan retro this column is the source of the map's "today" levels (the map's own are a provisional reading of your files); the map keeps only the agreed July 2027 targets. Rate before you look at the map's dots.
 
 "Evidence" points at something checkable: a build, a handbook, the field guide, a rep graded ≥ B, a shipped system. "Closes by" names a lane or rep (Ship exit criteria, SYSTEMS, MODEL, SPEC), a capability register item (CG-xx), or a certification you'd consider in R80.
 Then update `## What I'm looking for` in the same file to the four role families, India or remote, ready ~Q3 2027. The monthly job-market task reads that section.
@@ -32,7 +34,7 @@ Then update `## What I'm looking for` in the same file to the four role families
 > _Top 5 gaps (generic wording):_
 
 ## Pass test
-Every "missing" row names where it closes; the top 5 are ranked; the coach finds no gap you rated "have" without checkable evidence. Graded ≥ B.
+Every level has checkable evidence; every "missing" row names where it closes; the top 5 are ranked; the coach finds no "have" or level without evidence. Graded ≥ B.
 
 ## Done when
 - [ ] Map and posting check in `Job Search/SKILLS_PROFILE.md`; nothing company-specific in this repo
